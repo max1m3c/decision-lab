@@ -37,6 +37,24 @@ TECH_BASKET = ["Chips", "Softw", "Hardw", "BusSv"]
 WINDOWS = {"0_5": (0, 5), "0_20": (0, 20), "0_60": (0, 60)}
 
 
+def plot_tech_basket(tb: pd.DataFrame, path: Path) -> None:
+    """Tech basket CAR per event with 95% CI (SE recovered as CAR / t)."""
+    labels = {"chatgpt": "ChatGPT\n30 Nov 2022", "gpt4": "GPT-4\n14 Mar 2023", "nvidia": "Nvidia results\n25 May 2023"}
+    x = np.arange(len(tb))
+    fig, ax = plt.subplots(figsize=(7, 4))
+    for off, (w, name, col) in zip((-0.15, 0.15), (("0_5", "5 days", "#9bbcd4"), ("0_20", "20 days", "#2a6f97"))):
+        car, se = tb[f"car_{w}"] * 100, (tb[f"car_{w}"] / tb[f"t_{w}"]).abs() * 100
+        ax.errorbar(x + off, car, yerr=1.96 * se, fmt="o", color=col, capsize=4, label=name)
+    ax.axhline(0, color="black", lw=0.8)
+    ax.set_xticks(x, [labels.get(e, e) for e in tb.index])
+    ax.set_ylabel("Cumulative abnormal return (%)")
+    ax.set_title("AI tech basket: no abnormal repricing around key GenAI events\n(95% confidence intervals)", fontsize=10)
+    ax.legend(frameon=False)
+    fig.tight_layout()
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+
+
 def synthetic() -> tuple[pd.DataFrame, pd.DataFrame]:
     """Fake data with a known +8% shock on 'Softw' to check the pipeline."""
     rng = np.random.default_rng(0)
@@ -111,6 +129,7 @@ def main(use_synthetic: bool) -> None:
     if "Tech4" in rets.columns:
         pd.DataFrame({ev: r.loc["Tech4"] for ev, r in per_event.items()}).T.to_csv(
             OUT / "tech_basket.csv", index_label="event", float_format="%.4f")
+        plot_tech_basket(pd.read_csv(OUT / "tech_basket.csv", index_col="event"), OUT / "tech_basket_ci.png")
 
     # 3. Optional step 2: cross-sectional test on an AI-exposure score you document
     exp_file = STUDY / "exposure.csv"
