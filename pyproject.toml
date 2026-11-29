@@ -3,4 +3,4 @@ name = "decision-lab"
 version = "0.1.0"
 description = "Applied econometrics case studies: from vague business questions to decisions"
 requires-python = ">=3.11"
-dependencies = ["pandas>=2.1", "numpy>=1.26", "statsmodels>=0.14", "matplotlib>=3.8"]
+dependencies = ["pandas>=2.1", "numpy>=1.26", "statsmodels>=0.14", "matplotlib>=3.8", "scikit-learn>=1.5"]

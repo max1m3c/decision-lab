@@ -54,7 +54,22 @@ Known data points:
 - `results/calibration_oot_2017.png` / `calibration_deciles.csv` — predicted vs observed default rate by risk decile
 - `results/logit_odds_ratios.csv` — odds ratios with 95% CI for both models
 - `results/hpa_24m_by_vintage.csv` — state house-price change over the 24-month window, by vintage
-- next: gradient boosting challenger, model card, 2024 projection and stress test
+- `results/challenger_performance.csv`, `challenger_calibration_2017.png` — logit vs gradient boosting (free and monotone)
+- `results/gbm_permutation_importance.csv` — which variables drive the GBM (AUC drop, 2017)
+- `results/winners_losers_2017.csv` — who gets a lower/higher PD when switching from logit to GBM
+- next: model card, 2024 projection and stress test
+
+### Challenger result: gradient boosting does not beat the logit out of time
+| Model | AUC train | AUC 2017 | Predicted / observed, 2017 | Predicted / observed, 2024 |
+|---|---|---|---|---|
+| Logit B (champion) | 0.89 | **0.80** | **1.13** | **0.92** |
+| GBM, unconstrained | 0.91 | 0.79 | 0.46 | 0.54 |
+| GBM, monotone constraints | 0.90 | 0.80 | 0.39 | 0.47 |
+
+- The GBM fits the training data better but ranks 2017 borrowers no better, and **underestimates default risk by half** in both later vintages.
+- Permutation importance shows the GBM essentially ignores the house-price change (state-level variable, few distinct values): it cannot carry the macro shift from 2007 to later years, which the logit captures with a single coefficient.
+- Winners and losers (relative to the average shift): the GBM compresses risk differences. Borrowers with FICO 660-739, LTV above 90% or DTI above 36% get relatively *lower* PDs, while the safest borrowers (FICO 780+, LTV ≤ 60%) get relatively *higher* ones, although observed default rates go the other way. Switching would under-price the riskiest segments.
+- **Decision: keep Logit B as champion**; the GBM is kept as a benchmark for ranking power.
 
 ### Baseline result (logit, trained on 2007 + 2012 excluding HARP)
 | Model | Out-of-time 2017: AUC | Predicted / observed default rate, 2017 | Same, 2024 (complete window) |
