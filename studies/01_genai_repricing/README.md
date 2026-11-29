@@ -50,3 +50,5 @@ Do not hand-score industries: the exposure measure must come from an external, c
 ## References
 - MacKinlay, A. C. (1997). Event Studies in Economics and Finance. *Journal of Economic Literature*, 35(1).
 - Fama, E. F. & French, K. R. (2015). A five-factor asset pricing model. *Journal of Financial Economics*, 116(1).
+- Eisfeldt, A. L., Schubert, G. & Zhang, M. B. (2023). Generative AI and Firm Values. NBER Working Paper 31222.
+- Harvey, C. R., Liu, Y. & Zhu, H. (2016). ...and the Cross-Section of Expected Returns. *Review of Financial Studies*, 29(1).

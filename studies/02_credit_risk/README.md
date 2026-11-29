@@ -31,6 +31,23 @@ Known data points:
 - 2012: 35% of loans are HARP refinancings (underwater borrowers refinanced under a government program; DTI not disclosed) → excluded from training, analysed separately.
 - 2024: only loans with a first payment on or before August 2024 have a complete 24-month window (≈ 21,000 loans).
 
+## 5b. Literature behind the design choices
+| Choice | Supported by | Consequence for this study |
+|---|---|---|
+| Default = 90+ days past due | EU Capital Requirements Regulation, Art. 178 (default when the obligor is more than 90 days past due on a material obligation); EBA Guidelines on the definition of default (EBA/GL/2016/07) | Target `default_24m` uses the 90-day threshold. Fuster et al. (2022) use the same threshold over 3 years; we keep 24 months so that the 2017 window closes before COVID-19 forbearance |
+| Origination variables are not enough | Elul et al. (2010): negative equity *and* illiquidity both trigger default, and county unemployment shocks interact with LTV. Ganong & Noel (2023): most defaults follow negative life events, often combined with negative equity | **Add post-origination house-price change (FHFA state HPI)** so the model can capture negative equity, and so the 2024 stress test has a channel for a price shock |
+| Out-of-time validation is mandatory | Rajan, Seru & Vig (2015): default models break when the data-generating process changes (Lucas critique); Kiefer & Mayock (2020): predictive performance of mortgage models varies over the credit cycle | Validate on 2017, never on a random split only; present the 2024 projection with explicit uncertainty |
+| Logit benchmark + ML challenger | Lessmann et al. (2015): large benchmark of classifiers for credit scoring; Fuster et al. (2022): ML gains are unevenly distributed across borrower groups | Logit scorecard as the explainable baseline; gradient boosting as challenger; report who gains or loses when switching models (by FICO band, state, first-time buyer) |
+
+### References
+- Elul, R., Souleles, N. S., Chomsisengphet, S., Glennon, D. & Hunt, R. (2010). What "Triggers" Mortgage Default? *American Economic Review P&P*, 100(2). Federal Reserve Bank of Philadelphia WP 10-13.
+- European Banking Authority (2016). Guidelines on the application of the definition of default under Article 178 of Regulation (EU) No 575/2013 (EBA/GL/2016/07).
+- Fuster, A., Goldsmith-Pinkham, P., Ramadorai, T. & Walther, A. (2022). Predictably Unequal? The Effects of Machine Learning on Credit Markets. *Journal of Finance*, 77(1), 5-47.
+- Ganong, P. & Noel, P. (2023). Why Do Borrowers Default on Mortgages? *Quarterly Journal of Economics*. NBER WP 27585.
+- Kiefer, H. & Mayock, T. (2020). Why Do Models That Predict Failure Fail? FDIC CFR Working Paper 2020-05.
+- Lessmann, S., Baesens, B., Seow, H.-V. & Thomas, L. C. (2015). Benchmarking state-of-the-art classification algorithms for credit scoring: An update of research. *European Journal of Operational Research*, 247(1), 124-136.
+- Rajan, U., Seru, A. & Vig, V. (2015). The failure of models that predict failure: Distance, incentives, and defaults. *Journal of Financial Economics*, 115(2), 237-260.
+
 ## 6. Outputs
 - `results/data_summary.csv` — loans, default and prepayment rates, missing values, medians by vintage
 - next: baseline logit scorecard, gradient boosting challenger, model card, 2024 projection and stress test

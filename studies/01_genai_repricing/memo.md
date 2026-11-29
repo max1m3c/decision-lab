@@ -22,9 +22,13 @@ The null result at industry level passes a placebo test and a multiple-testing c
 - **No more "winners" than noise:** binomial tests of the number of significant industries give p = 0.92, 1.00 and 0.71 for the three events.
 - **Abnormal returns are relative to a Fama-French 5-factor model** estimated on a common pre-ChatGPT window, so market, size, value, profitability and investment effects are removed.
 
+## Related evidence
+- **Eisfeldt, Schubert & Zhang (2023), "Generative AI and Firm Values", NBER WP 31222.** Using a firm-level measure of workforce exposure to GenAI, they find that a long-short "Artificial-Minus-Human" portfolio earned about 5% in the two weeks after ChatGPT's release, with prices adjusting over several weeks. Exposure in their measure varies *within* industries (it depends on each firm's occupations), so averaging firms into industry portfolios can cancel it out. This is consistent with our null result at industry level and supports the recommendation to work at firm level.
+- **Harvey, Liu & Zhu (2016), "...and the Cross-Section of Expected Returns", Review of Financial Studies.** Testing many portfolios at once inflates false discoveries; this motivates our multiple-testing check.
+
 ## What would change my mind
 - A significant positive link between industry abnormal returns and a published AI-exposure score (step 2 of the study).
-- Firm-level evidence that AI-exposed firms outperformed their own industry around these events.
+- Firm-level evidence that AI-exposed firms outperformed their own industry around these events (Eisfeldt et al. 2023 report such evidence for ChatGPT; replicating it is the natural extension).
 
 ## Limits
 - US-listed stocks only; value-weighted portfolios are dominated by a few large firms (e.g. a single carmaker drives the Autos portfolio).
