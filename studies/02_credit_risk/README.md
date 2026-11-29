@@ -50,9 +50,22 @@ Known data points:
 
 ## 6. Outputs
 - `results/data_summary.csv` — loans, default and prepayment rates, missing values, medians by vintage
-- next: baseline logit scorecard, gradient boosting challenger, model card, 2024 projection and stress test
+- `results/model_performance.csv` — AUC, Gini, Brier, predicted vs observed default rate (train, out-of-time 2017, recent 2024)
+- `results/calibration_oot_2017.png` / `calibration_deciles.csv` — predicted vs observed default rate by risk decile
+- `results/logit_odds_ratios.csv` — odds ratios with 95% CI for both models
+- `results/hpa_24m_by_vintage.csv` — state house-price change over the 24-month window, by vintage
+- next: gradient boosting challenger, model card, 2024 projection and stress test
+
+### Baseline result (logit, trained on 2007 + 2012 excluding HARP)
+| Model | Out-of-time 2017: AUC | Predicted / observed default rate, 2017 | Same, 2024 (complete window) |
+|---|---|---|---|
+| A — origination variables only | 0.80 | **3.2×** (3.2% vs 1.0%) | 1.9× |
+| B — A + state house-price change | 0.80 | **1.1×** (1.1% vs 1.0%) | 0.9× |
+
+Both models *rank* borrowers equally well, but the origination-only model, trained on a sample dominated by the 2007 crisis, overstates default risk threefold in 2017. Adding the realized house-price path (−13% on average for 2007 loans, +12% for 2017 loans) restores calibration: each additional point of house-price growth lowers the odds of default by about 4%. This is the instability documented by Rajan, Seru & Vig (2015) and Kiefer & Mayock (2020), and the reason Model B is used for stress testing.
 
 ## Reproduce
 ```bash
 uv run python studies/02_credit_risk/src/load.py        # builds data/processed/loans_YYYY.csv.gz + results/data_summary.csv
+uv run python studies/02_credit_risk/src/model.py       # needs data/raw/fhfa/hpi_master.csv (FHFA Master HPI, CSV)
 ```
