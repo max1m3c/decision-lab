@@ -1,39 +1,50 @@
-# Note de décision — Crédits immobiliers octroyés en 2024 : quel risque, où, et en cas de crise ?
+# Note de décision : crédits immobiliers américains accordés en 2024, quel risque et où ?
 
-**À :** Comité des risques de crédit · **De :** Maxime Cambione · **Date :** novembre 2026
-**Étude :** [02_credit_risk](README.md) · **Données :** Freddie Mac Single-Family Loan-Level Dataset (échantillons 2007, 2012, 2017, 2024 ; suivi jusqu'en juin 2026), indice FHFA des prix immobiliers par État · 🇬🇧 [English version](memo.md)
+À : comité des risques de crédit · De : Maxime Cambione · Novembre 2026
+[English](memo.md) | Français · [Étude complète](README.fr.md) · [Fiche du modèle (EN)](model_card.md) · [Glossaire](../../GLOSSAIRE.md)
 
 ## Recommandation
-**Renforcer le suivi et revoir la tarification du cinquième le plus risqué des crédits 2024, et prévoir des fonds propres pour un taux de défaut d'au moins 8 % en cas de crise sévère.** Dans le scénario central, les crédits 2024 font défaut environ 70 % plus souvent que ceux de 2017 (1,7 % contre 1,0 % à 24 mois). Le risque est concentré : les 20 % de prêts les plus risqués portent 64 % des défauts attendus. Il s'agit surtout d'emprunteurs avec un score FICO entre 620 et 699 et un apport inférieur à 10 %, et de primo-accédants.
 
-## Niveau de confiance : moyen-élevé sur le classement, moyen sur les niveaux
-Le modèle retenu classe bien les emprunteurs sur des années qu'il n'a jamais vues (AUC de 0,80 sur 2017 et de 0,81 sur les défauts 2024 déjà observés). Les niveaux dépendent des prix immobiliers et d'un recalage sur les données 2024. Les chiffres de crise n'intègrent pas le chômage : ce sont des planchers.
+Surveiller de plus près, et revoir la tarification, du cinquième le plus risqué des crédits 2024, et prévoir des fonds propres pour un taux de défaut d'au moins 8 % en cas de crise sévère. Ces prêts devraient faire défaut environ 70 % plus souvent que ceux de 2017 (1,7 % contre 1,0 % en deux ans), et le risque est concentré : les 20 % de prêts les plus risqués portent 64 % des défauts attendus.
 
-## Principaux résultats
-| Scénario pour les crédits 2024 | Taux de défaut à 24 mois | Fourchette à 95 % | Prêts dont le crédit dépasse la valeur du bien |
+## Contexte
+
+Les crédits de 2024 ont été souscrits à des taux élevés (6,6 % en médiane dans les données) par des emprunteurs qui consacrent déjà une grande part de leur revenu aux dettes (40 % en médiane). J'ai utilisé 200 000 vrais crédits immobiliers américains publiés par Freddie Mac, accordés en 2007, 2012, 2017 et 2024, suivis mois par mois jusqu'en juin 2026. Un prêt est en défaut si, dans les deux ans, l'emprunteur a au moins 90 jours de retard, le logement est saisi, ou le prêt se termine avec une perte. Le modèle a appris sur les prêts de 2007 et 2012, a été testé sur ceux de 2017 qu'il n'avait jamais vus, puis appliqué à ceux de 2024.
+
+## Ce que disent les chiffres
+
+| Scénario pour les prêts 2024 | Taux de défaut attendu à 2 ans | Fourchette | Emprunteurs qui doivent plus que la valeur de leur logement |
 |---|---|---|---|
-| Central (prix observés, puis +1,6 %/an) | 1,7 % | 1,5-1,8 % | 0 % |
-| Prix immobiliers −10 % | 3,6 % | 3,2-3,9 % | 24 % |
-| Scénario sévère 2026 de la Réserve fédérale (−30 %) | **8,3 %** | 7,6-9,0 % | 67 % |
+| Central : prix réels, puis +1,6 % par an | 1,7 % | 1,5 % à 1,8 % | 0 % |
+| Baisse des prix de 10 % | 3,6 % | 3,2 % à 3,9 % | 24 % |
+| Scénario sévère 2026 de la Réserve fédérale : baisse des prix de 30 % | 8,3 % | 7,6 % à 9,0 % | 67 % |
 
-- **Pourquoi 2024 est plus risqué que 2017 :** environ 0,3 point vient du profil des emprunteurs (plus endettés, plus de crédits avec un faible apport) et 0,4 point d'une hausse plus lente des prix (+5 % sur 24 mois au lieu de +12 %).
-- **Choix du modèle :** un logit intégrant les prix immobiliers fait mieux que le gradient boosting hors période. Les deux classent aussi bien (AUC ≈ 0,80), mais le gradient boosting sous-estime de moitié les taux de défaut 2017 et 2024 et attribue des risques relativement *plus faibles* aux segments les plus risqués.
-- **Sans les prix immobiliers, le modèle se trompe d'un facteur 3 :** entraîné sur la crise de 2007, il prédit 3,2 % pour 2017 contre 1,0 % observé. Avec l'évolution réelle des prix, il prédit 1,1 %.
+Les plus exposés : les emprunteurs au score de crédit entre 620 et 699 qui ont apporté moins de 10 % (7 % à 11 % dans le scénario central, plus de 20 % dans le scénario sévère) et les primo-accédants (2,2 % contre 1,4 % pour les autres). La Floride, la Louisiane et le Texas ont les taux les plus élevés.
 
-## Ce que dit la littérature
-- Rajan, Seru et Vig (2015, *Journal of Financial Economics*) ; Kiefer et Mayock (2020, FDIC) : les modèles de défaut se dégradent quand l'environnement de crédit change → validation hors période et recalage.
-- Elul et al. (2010, *AER P&P*) ; Ganong et Noel (2023, *QJE*) : la valeur négative du bien et les chocs de revenus déclenchent le défaut → prix immobiliers dans le modèle, chômage comme principal canal manquant.
-- Fuster et al. (2022, *Journal of Finance*) : les gains du machine learning sont inégalement répartis entre emprunteurs → analyse gagnants/perdants avant tout changement de modèle.
-- Règlement CRR art. 178 et lignes directrices EBA/GL/2017/16 : défaut à 90 jours de retard, calibrage sur des données récentes avec une marge de prudence.
+Pourquoi 2024 est plus risqué que 2017 : environ 0,3 point vient des emprunteurs (plus endettés, apports plus faibles) et 0,4 point d'une hausse des prix plus lente (+5 % sur deux ans au lieu de +12 %).
+
+## Niveau de confiance
+
+Assez sûr sur qui est risqué : sur les prêts de 2017, le modèle place les emprunteurs qui ont fait défaut au-dessus des autres dans 80 % des cas (AUC de 0,80), et dans 81 % des cas pour les défauts 2024 déjà observés. Moins sûr sur les niveaux exacts, qui dépendent des prix immobiliers et d'un ajustement sur les données récentes. Le chiffre du scénario sévère laisse de côté les pertes d'emploi : c'est un plancher.
+
+## Ce que j'ai vérifié en chemin
+
+- Sans les prix immobiliers, le modèle est trois fois trop pessimiste : il prédit 3,2 % pour 2017 contre 1,0 % observé, parce qu'il a surtout appris sur la crise de 2008. Avec les prix, il prédit 1,1 %.
+- Un challenger de machine learning (gradient boosting) ne classe pas mieux les emprunteurs sur les nouvelles années, prédit moitié moins de défauts qu'il n'y en a eu, et donne aux emprunteurs les plus risqués des notes relativement plus basses. J'ai gardé la régression, plus simple.
+
+## La recherche et les règles derrière les choix
+
+Rajan, Seru et Vig (2015) et Kiefer et Mayock (2020) montrent que les modèles de défaut se dégradent quand les conditions de crédit changent : d'où le test sur des années ultérieures et l'ajustement sur les données récentes. Elul et al. (2010) et Ganong et Noel (2023) montrent que la baisse de la valeur nette du logement et les chocs de revenus déclenchent les défauts : d'où les prix immobiliers dans le modèle, et le chômage comme principale pièce manquante. Fuster et al. (2022) montrent que les gains du machine learning sont inégalement répartis entre emprunteurs : d'où la vérification de qui gagne et qui perd. La définition à 90 jours et le calibrage sur des données récentes suivent les règles bancaires européennes (règlement CRR article 178, lignes directrices de l'EBA).
 
 ## Ce qui me ferait changer d'avis
-- Des retards de paiement 2024 nettement au-dessus ou en dessous du classement du modèle dans les prochains trimestres (suivi trimestriel : taux observé contre taux prédit par décile).
-- Une hausse du chômage : le modèle sous-estimerait alors les défauts. Ajouter le chômage par État est la première amélioration.
+
+- Des défauts 2024, dans les prochains trimestres, nettement au-dessus ou en dessous de ce que le modèle prévoit pour chaque groupe de risque.
+- Une hausse du chômage, que le modèle ne capte pas.
 
 ## Limites
-- Uniquement des prêts conformes Freddie Mac (dossiers complets, taux fixe) : non représentatif des crédits jumbo, subprime ou européens.
-- Horizon de 24 mois, pas toute la durée du prêt ; pas de taux de perte en cas de défaut, donc pas de montant de perte attendue.
-- Les scénarios de prix sont appliqués uniformément à tous les États.
+
+Uniquement des prêts standard à taux fixe rachetés par Freddie Mac : non représentatif des prêts américains plus risqués ni des crédits immobiliers européens. Un horizon de deux ans, et pas d'estimation de la perte par défaut, donc pas de montant en dollars. Les scénarios de prix appliquent la même variation à tous les États.
 
 ## Prochaine étape
-Ajouter le chômage par État au modèle et relancer le scénario de la Fed avec les deux canaux, puis mettre en place le suivi trimestriel décrit dans la [fiche du modèle](model_card.md) (en anglais).
+
+Ajouter le chômage par État au modèle et relancer le scénario de la Fed avec les prix et l'emploi, puis mettre en place le contrôle trimestriel décrit dans la [fiche du modèle](model_card.md).

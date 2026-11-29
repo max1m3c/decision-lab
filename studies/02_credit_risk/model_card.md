@@ -1,25 +1,37 @@
-# Model card — Mortgage PD, 24 months (Logit B)
+# Model card: mortgage default probability over 24 months (logistic regression B)
 
-| Field | Content |
+[Study](README.md) · [Memo](memo.md) · [Glossary](../../GLOSSARY.md)
+
+A model card is the identity sheet of a model. Banks write one for every model so that a reviewer who did not build it can see what it is for, what it was trained on, how well it works, where it fails and how it will be monitored. Regulators expect this kind of documentation (see the last section).
+
+## What the model does, in plain words
+
+It gives each US mortgage a probability of default within two years of its first payment. It is meant to rank loans by risk, measure a portfolio's expected default rate and run stress scenarios. It is not meant to approve or decline a borrower: it uses how house prices actually moved after the loan was made, which a lender cannot know on the day it lends.
+
+## Identity sheet
+
+| Item | Content |
 |---|---|
-| Purpose / decision supported | Rank and quantify the probability that a US conforming mortgage is 90+ days delinquent, REO or liquidated with a loss within 24 months of its first payment; support portfolio monitoring, pricing review and stress testing. Not an origination (approve/decline) model, because it uses the realized house-price path after origination. |
-| Owner / reviewer | Maxime Cambione (developer). Independent review: not yet performed. |
-| Model type | Logistic regression (statsmodels), 14 variables, binned where the effect is non-linear. Champion selected against two gradient-boosting challengers. |
-| Training data | Freddie Mac Single-Family Loan-Level Dataset, sample files 2007 and 2012 (50,000 loans each), HARP refinancings excluded; 81,516 loans, 3,156 defaults. |
-| Target | `default_24m`: 90+ days past due, REO, or zero-balance codes 02/03/09/15 at loan age ≤ 24 months. Aligned with the 90-days-past-due criterion of EU CRR Art. 178. |
-| Features | FICO, LTV, DTI (missing as own category), spread at origination (rate minus same-quarter median), occupancy, purpose, first-time buyer, number of borrowers, property type, channel, term, units; **state house-price change over the 24-month window** (FHFA purchase-only index) and mark-to-market LTV band. |
-| Performance | AUC 0.89 in sample; **0.80 out of time (2017)**; 0.81 on 2024. Predicted / observed default rate: 1.13 (2017), 0.92 (2024, before recalibration). |
-| Calibration | Intercept shifted by +0.088 log-odds to match the 2024 observed rate (1.71%); uncertainty band from the exact binomial 95% CI (1.54-1.89%). |
-| Known limits & failure modes | No unemployment or income-shock variable (stressed PDs are a lower bound); house-price effect is state-level only; 2007-dominated training sample; conforming loans only; behaviour of borrowers under forbearance programs not modelled. |
-| Fairness / sensitive variables | No protected attribute in the data. Switching to gradient boosting would lower PDs for FICO 660-739 / high-LTV borrowers and raise them for FICO 780+ relative to the logit (see `results/winners_losers_2017.csv`); to be reviewed before any model change. |
-| Monitoring | Quarterly: AUC on newly observed defaults (alert below 0.75); predicted / observed default rate by decile (alert outside 0.8-1.25); population stability of FICO, LTV, DTI distributions. |
-| Review date | Before any use beyond this study, and at least annually. |
+| Developer | Maxime Cambione. No independent review yet. |
+| Type | Logistic regression (Python, statsmodels), 14 variables, some grouped into bands where their effect is not a straight line. Chosen over two gradient boosting challengers. |
+| Training data | Freddie Mac sample loans made in 2007 and 2012, without HARP refinancings: 81,516 loans, 3,156 defaults. |
+| What it predicts | Default within 24 months: 90 days or more late, home repossessed, or loan ended with a loss (Freddie Mac zero-balance codes 02, 03, 09, 15). Same 90-day threshold as EU bank regulation (CRR article 178). |
+| Variables | Credit score, down payment (LTV), debt-to-income ratio (missing values kept as their own group), rate gap to same-quarter market rate, occupancy, purpose, first-time buyer, number of borrowers, property type, channel, term, number of units, change in the state's house prices over the two years, loan-to-value at current prices. |
+| Ranking quality (AUC) | 0.89 on training years, 0.80 on 2017 loans, 0.81 on 2024 loans. |
+| Level accuracy | Predicted divided by actual default rate: 1.13 on 2017, 0.92 on 2024 before adjustment. |
+| Adjustment to recent data | Overall level shifted (+0.088 on the log-odds scale) so that the average prediction matches the 2024 observed rate of 1.71%. The exact 95% confidence interval of that rate (1.54% to 1.89%) is reported as an uncertainty range. |
+| Known weaknesses | No unemployment or income variable, so stressed figures are a floor. House prices measured by state only. Training data dominated by the 2007 crisis. Standard fixed-rate loans only. Payment pauses (forbearance) not modelled. |
+| Fairness | The data contain no protected characteristic (such as ethnicity). Compared with this model, gradient boosting would give relatively lower risk to borrowers with credit scores of 660 to 739 and small down payments, and relatively higher risk to the safest borrowers (`results/winners_losers_2017.csv`). Any model change should be reviewed with this in mind. |
+| Monitoring | Every quarter: ranking quality on newly observed defaults (alert below 0.75); predicted vs actual default rate for each tenth of the portfolio (alert outside 0.8 to 1.25); drift in the distribution of credit scores, down payments and debt ratios. |
+| Next review | Before any use beyond this study, and at least once a year. |
 
-## Regulatory context
-- **Model risk management**: US supervisory guidance SR 11-7 (Federal Reserve / OCC, 2011) expects sound development, independent validation and governance. Here: out-of-time validation on two vintages, challenger models, documented limits; independent validation still missing.
-- **Definition of default**: EU CRR Art. 178 and EBA/GL/2016/07 (90 days past due).
-- **PD calibration**: EBA/GL/2017/16 (calibration on representative data with a margin of conservatism).
-- **EU AI Act**: AI systems used to evaluate the creditworthiness of natural persons are high-risk (Annex III). This logistic model is a statistical model used for portfolio analysis, not for individual credit decisions; if used for decisions on individuals in the EU, the high-risk requirements would apply (documentation, human oversight, data quality).
+## Rules this documentation follows
 
-## AI assistance
-Code and documentation drafted with Claude; checks and errors found are logged in [ai_log.md](ai_log.md).
+- Model risk management: the US supervisory guidance SR 11-7 (Federal Reserve and OCC, 2011) expects careful development, independent validation and governance. Here: tests on two later years, challenger models and documented limits; an independent validation is still missing.
+- Definition of default: EU CRR article 178 and EBA guidelines EBA/GL/2016/07.
+- Calibration of default probabilities: EBA guidelines EBA/GL/2017/16 (representative data and a margin of prudence).
+- EU AI Act: AI systems used to assess the creditworthiness of individuals are classified as high risk (Annex III). This model is used for portfolio analysis, not for decisions on individual borrowers; used for such decisions in the EU, it would fall under the high-risk requirements (documentation, human oversight, data quality).
+
+## Use of AI
+
+Code and documentation were drafted with Claude. The checks run and the errors found are listed in [ai_log.md](ai_log.md).

@@ -1,67 +1,82 @@
 # Decision Lab
 
-🇬🇧 [English](README.md) · 🇫🇷 Français
+[English](README.md) | Français
 
-**De l'économétrie appliquée au service des décisions.** Chaque étude part d'une question floue de dirigeant, la transforme en hypothèse testable sur des données publiques, et se termine par une note de décision d'une page, qui dit aussi ce que l'analyse *ne permet pas* de conclure.
+Je suis Maxime Cambione, étudiant en master MIASHS Business & Data Analytics (économie appliquée et économétrie) à l'Université Grenoble Alpes, en alternance à la CPAM de l'Isère. Ce dépôt rassemble de courtes études construites comme une banque ou un cabinet de conseil les utiliserait. Chacune part d'une question floue qu'un dirigeant pourrait poser, y répond avec des données publiques et des outils économétriques standard, et se termine par une note de décision d'une page qui dit aussi ce que l'analyse ne permet pas de conclure.
 
-*Maxime Cambione — Master MIASHS Business & Data Analytics (économie appliquée et économétrie), Université Grenoble Alpes. Alternance à la CPAM de l'Isère (Assurance Maladie) : audit de processus, automatisation Python/VBA, tableaux de bord.*
+Un terme technique vous échappe ? Ils sont tous expliqués dans le [glossaire](GLOSSAIRE.md).
 
----
+## Les études en une minute
 
-## Résultats
+| Étude | Question | Réponse | À lire |
+|---|---|---|---|
+| 02 | Crédits immobiliers américains accordés en 2024 : combien vont faire défaut, et combien en cas de récession sévère ? | 1,7 % en deux ans dans le scénario central, au moins 8,3 % si les prix immobiliers baissent de 30 % | [Note](studies/02_credit_risk/memo.fr.md) |
+| 01 | La Bourse a-t-elle réévalué des secteurs entiers à la sortie de ChatGPT ? | Non. Les prix des secteurs n'ont pas bougé plus que le hasard ; l'effet s'est joué entreprise par entreprise | [Note](studies/01_genai_repricing/memo.fr.md) |
+| 03 | Quelles entreprises françaises risquent la défaillance ? | En préparation, à partir des comptes annuels et des annonces de procédures collectives en open data | |
 
-### 02 — Crédits immobiliers octroyés en 2024 : quel risque, et en cas de crise ?
-![Taux de défaut projeté par scénario](studies/02_credit_risk/results/proj_scenarios.png)
+## Étude 02 : le risque de défaut des crédits immobiliers
 
-Un modèle logit entraîné sur les prêts Freddie Mac de 2007 et 2012, validé sur 2017 et recalé sur 2024, projette un taux de défaut à 24 mois de **1,7 %** pour les crédits 2024 (70 % de plus qu'en 2017), qui monte à **au moins 8,3 %** dans le scénario sévère 2026 de la Réserve fédérale (prix immobiliers −30 %). Les 20 % de prêts les plus risqués portent 64 % des défauts attendus. Un modèle de gradient boosting ne classe pas mieux les emprunteurs hors période et sous-estime de moitié les taux de défaut.
-→ [Note de décision](studies/02_credit_risk/memo.fr.md) · [Fiche du modèle (EN)](studies/02_credit_risk/model_card.md) · [Méthode et résultats (EN)](studies/02_credit_risk/README.md)
+**Contexte.** Dans nos données, les crédits accordés en 2024 ont un taux d'intérêt médian de 6,6 %, plus élevé qu'en 2007, et leurs emprunteurs consacrent une part plus grande de leur revenu aux dettes (40 % en médiane, contre 36 % en 2017). Le comité des risques d'une banque veut savoir s'il faut s'inquiéter, et pour quels prêts.
 
-### 01 — Les marchés ont-ils pricé l'IA générative au niveau des secteurs ?
-![Rendements anormaux du panier tech autour des événements IA](studies/01_genai_repricing/results/tech_basket_ci.png)
+**Ce que j'ai fait.** J'ai utilisé 200 000 vrais crédits immobiliers américains publiés par Freddie Mac (50 000 par an pour 2007, 2012, 2017 et 2024), suivis mois par mois jusqu'en juin 2026. J'ai entraîné un modèle sur les prêts de 2007 et 2012, je l'ai vérifié sur les prêts de 2017 qu'il n'avait jamais vus, puis je l'ai appliqué aux prêts de 2024.
 
-Autour de la sortie de ChatGPT, de celle de GPT-4 et des résultats de Nvidia en mai 2023, un panier tech défini à l'avance ne montre **aucune réévaluation anormale** une fois les facteurs de risque standard contrôlés, et le nombre de secteurs « significatifs » ne dépasse pas ce que produit le hasard. Les études au niveau des entreprises trouvent, elles, une réévaluation : le thème a été pricé à l'intérieur des secteurs, pas entre eux.
-→ [Note de décision](studies/01_genai_repricing/memo.fr.md) · [Méthode et données (EN)](studies/01_genai_repricing/README.md)
+![Part des prêts en défaut dans les 2 ans, selon l'année d'octroi](studies/02_credit_risk/results/default_rate_by_vintage.png)
 
----
+Les prêts accordés juste avant la crise de 2008 ont fait défaut six fois plus souvent que ceux de 2012 ou 2017. Les prêts de 2024 sont déjà au-dessus de 2017. La barre 2024 porte sur les prêts accordés de janvier à août 2024, les seuls observés sur deux années complètes.
 
-## Études
+**Ce que trouve le modèle.** Le risque dépend surtout de deux choses : le score de crédit de l'emprunteur et le montant de son apport. Un emprunteur au score moyen qui a apporté moins de 5 % a environ 90 fois plus de risque de faire défaut qu'un emprunteur au score excellent qui a apporté 40 % ou plus.
 
-| # | Question de dirigeant | Méthode | Données (publiques) | Statut |
-|---|---|---|---|---|
-| 01 | Les marchés ont-ils réévalué les secteurs face à l'IA générative ? | Étude d'événement (5 facteurs Fama-French), inférence placebo, contrôle des tests multiples | Kenneth French Data Library | ✅ [Note](studies/01_genai_repricing/memo.fr.md) |
-| 02 | Quels crédits immobiliers vont faire défaut, et combien en cas de crise ? | Logit contre gradient boosting, validation hors période, recalage, scénario de stress de la Fed, fiche du modèle | Freddie Mac Single-Family Loan-Level Dataset, indice FHFA | ✅ [Note](studies/02_credit_risk/memo.fr.md) |
-| 03 | Quelles entreprises françaises risquent la défaillance ? | Prédiction du défaut à partir des comptes annuels, validation hors période | Comptes annuels INPI, BODACC, SIRENE (INSEE), Banque de France | 🔜 Prochaine |
-| — | L'adoption de l'IA accélère-t-elle la R&D pharmaceutique ? (mémoire de master) | Différences de différences | PatentsView (USPTO) | Mémoire terminé, note à venir |
+![Risque projeté de défaut dans les 2 ans pour les prêts 2024, selon le score de crédit et l'apport](studies/02_credit_risk/results/pd_heatmap_2024.png)
+
+**En cas de crise.** Si les prix immobiliers baissaient de 30 %, comme dans le scénario de stress 2026 de la Réserve fédérale américaine, deux tiers des emprunteurs de 2024 devraient plus que la valeur de leur logement, et le taux de défaut monterait à au moins 8,3 %. « Au moins », parce que le modèle ne capte pas les pertes d'emploi qui accompagnent une récession.
+
+**Ce que j'ai appris d'autre.** Une méthode de machine learning très utilisée (le gradient boosting) n'a pas fait mieux qu'une simple régression logistique sur les années qu'elle n'avait pas vues, et elle a sous-estimé les défauts de moitié. J'ai gardé la régression.
+
+[Note de décision](studies/02_credit_risk/memo.fr.md) · [Étude complète](studies/02_credit_risk/README.fr.md) · [Fiche du modèle (EN)](studies/02_credit_risk/model_card.md)
+
+## Étude 01 : les marchés ont-ils pricé l'IA générative par secteur ?
+
+**Contexte.** À la sortie de ChatGPT en novembre 2022, beaucoup d'investisseurs se sont demandé quels secteurs allaient gagner ou perdre. Si le marché avait réévalué des secteurs entiers, un gérant d'actifs pourrait jouer le thème en surpondérant ou sous-pondérant des secteurs.
+
+**Ce que j'ai fait.** J'ai mesuré comment 49 secteurs américains ont réagi à trois événements (la sortie de ChatGPT, celle de GPT-4, les résultats de Nvidia en mai 2023), par rapport à ce qu'attendait un modèle standard des rendements boursiers. J'ai ensuite comparé ces mouvements au même calcul fait sur 200 dates tirées au hasard, où il ne s'était rien passé de particulier.
+
+![Rendements anormaux d'un panier tech autour de trois événements, avec intervalles de confiance à 95 %](studies/01_genai_repricing/results/tech_basket_ci.png)
+
+**Ce que j'ai trouvé.** Un panier de secteurs tech (semi-conducteurs, logiciels, matériel, services informatiques) ne montre aucun mouvement anormal : tous les intervalles de confiance du graphique croisent zéro. Sur 49 secteurs, le nombre de mouvements « significatifs » correspond à ce que produirait le hasard. Une étude publiée qui mesure l'exposition à l'IA entreprise par entreprise trouve, elle, un effet fort : le marché a pricé l'IA à l'intérieur des secteurs plutôt qu'entre eux.
+
+[Note de décision](studies/01_genai_repricing/memo.fr.md) · [Étude complète](studies/01_genai_repricing/README.fr.md)
 
 ## Ma méthode
 
-Chaque étude suit la même méthode en 8 étapes → [FRAMEWORK.fr.md](FRAMEWORK.fr.md)
+Chaque étude suit les mêmes huit étapes, décrites dans [FRAMEWORK.fr.md](FRAMEWORK.fr.md) : reformuler la décision derrière la question, choisir les indicateurs, déterminer si la question est descriptive, prédictive ou causale, vérifier ce qui rend la comparaison valable, auditer les données, estimer, éprouver le résultat, et le rédiger avec ses limites.
 
-1. Reformuler la **décision** derrière la question
-2. Construire l'**arbre des indicateurs**
-3. Qualifier la question : descriptive, prédictive, **causale** ou prescriptive
-4. Expliciter les hypothèses d'**identification**, et les tester
-5. **Auditer** les données
-6. **Estimer**, en exprimant les effets en unités métier
-7. Éprouver les résultats : **placebo**, spécifications alternatives, puissance
-8. **Gouverner et communiquer** : fiche du modèle, journal de l'IA, note d'une page
+J'utilise des outils d'IA (Claude) pour écrire le code et la documentation plus vite. Chaque étude a un fichier `ai_log.md` qui liste ce que l'IA a produit, comment je l'ai vérifié et les erreurs trouvées. Dans l'étude 02, une première version surestimait le taux de défaut 2024 (2,7 % au lieu de 1,7 %) à cause de la façon dont les prêts encore en cours étaient comptés.
 
-**Sur les outils d'IA :** j'utilise des LLM pour aller plus vite (ébauches de code, documentation). Chaque contribution de l'IA est consignée, avec la façon dont elle a été vérifiée et ce qui était faux. Voir les fichiers `ai_log.md` de chaque étude.
+## Contenu du dépôt
 
-## Compétences démontrées
+```
+decision-lab/
+├── README.md, README.fr.md      cette page, en anglais et en français
+├── GLOSSARY.md, GLOSSAIRE.md    définitions simples
+├── FRAMEWORK.md, .fr.md         la méthode en 8 étapes
+├── templates/                   modèles de note et de fiche du modèle
+└── studies/
+    ├── 01_genai_repricing/      note, README, code (src/), résultats (results/)
+    └── 02_credit_risk/          note, fiche du modèle, README, code, résultats
+```
 
-| Domaine | Preuve dans ce dépôt |
+Commencez par une note (une page), puis le README de l'étude pour la méthode, puis le code.
+
+## Compétences présentées
+
+| Domaine | Où le voir |
 |---|---|
-| Inférence causale et économétrie | Étude d'événement, modèles à facteurs, tests placebo, contrôle des tests multiples, effet minimal détectable |
-| Modélisation du risque de crédit | Score de probabilité de défaut, validation hors période, calibrage, modèles challengers, stress test sur scénario prudentiel |
-| Transformer une question floue en décision | Notes de décision avec recommandation, niveau de confiance et « ce qui me ferait changer d'avis » |
-| Gouvernance des modèles | Fiche du modèle (gestion du risque de modèle, AI Act européen), journal d'usage de l'IA |
-| Ingénierie | Chaînes Python reproductibles (uv), testées sur données simulées à effet connu |
+| Économétrie et inférence causale | Étude d'événement, modèles à facteurs, tests placebo, contrôle des tests multiples (étude 01) |
+| Modélisation du risque de crédit | Modèle de défaut, validation sur des années ultérieures, recalage, modèle challenger, stress test (étude 02) |
+| Transformer une question floue en décision | Les notes : recommandation d'abord, niveau de confiance, ce qui me ferait changer d'avis |
+| Gouvernance des modèles | Fiche du modèle, journal de l'IA, limites écrites dans chaque étude |
+| Code reproductible | Chaînes Python lancées avec `uv`, testées sur des données simulées dont on connaît la réponse |
 
-**Outils :** Python (pandas, statsmodels, scikit-learn) · R (fixest) · SQL · Excel/VBA · Power BI · Git
+Outils : Python (pandas, statsmodels, scikit-learn), R, SQL, Excel/VBA, Power BI, Git.
 
-## Reproduire
-
-Les commandes sont dans le [README en anglais](README.md#reproduce).
-
-*Les fichiers techniques (code, README des études, fiche du modèle) sont en anglais ; les notes de décision et la méthode existent en français et en anglais.*
+Les commandes pour tout reproduire sont dans le [README en anglais](README.md#reproduce). Le code et la fiche du modèle sont en anglais ; les notes, les README des études, la méthode et le glossaire existent dans les deux langues.

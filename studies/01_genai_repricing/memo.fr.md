@@ -1,40 +1,47 @@
-# Note de décision — Les marchés ont-ils réévalué les secteurs face à l'IA générative ?
+# Note de décision : les marchés ont-ils réévalué les secteurs face à l'IA générative ?
 
-**À :** Responsable de l'allocation sectorielle (gestion d'actifs) · **De :** Maxime Cambione · **Date :** novembre 2026
-**Étude :** [01_genai_repricing](README.md) · **Données :** Kenneth French Data Library (49 portefeuilles sectoriels américains, 5 facteurs Fama-French, quotidien) · 🇬🇧 [English version](memo.md)
+À : responsable de l'allocation sectorielle, gestion d'actifs · De : Maxime Cambione · Novembre 2026
+[English](memo.md) | Français · [Étude complète](README.fr.md) · [Glossaire](../../GLOSSAIRE.md)
 
 ## Recommandation
-**Ne pas surpondérer des secteurs « exposés à l'IA » pour capter le thème de l'IA générative.** Autour des trois grands événements IA de 2022-2023, les portefeuilles sectoriels américains, y compris un panier tech défini à l'avance, ne montrent pas de réévaluation anormale au-delà de ce que produit le hasard. Là où l'effet existe, il se situe au niveau de quelques entreprises : il faut le capter par la sélection de titres, pas par l'allocation sectorielle.
+
+Ne pas chercher à capter le thème de l'IA générative en surpondérant ou sous-pondérant des secteurs entiers. Autour des trois grands événements IA de 2022 et 2023, les secteurs américains n'ont pas bougé plus que le hasard. Là où le marché a réagi, il l'a fait entreprise par entreprise : le thème relève de la sélection de titres.
+
+## Contexte
+
+Après la sortie de ChatGPT en novembre 2022, beaucoup de comités d'investissement se sont demandé quels secteurs l'IA allait aider ou pénaliser. J'ai testé si les cours de 49 secteurs américains ont réagi à trois événements : la sortie de ChatGPT (30 novembre 2022), celle de GPT-4 (14 mars 2023) et les résultats de Nvidia (25 mai 2023), première grande prévision de revenus liée à l'IA.
+
+Pour chaque secteur, j'ai comparé son rendement réel au rendement attendu par un modèle standard qui tient compte du marché et de quelques moteurs communs (taille, style value ou croissance, rentabilité, investissement). L'écart est le rendement anormal ; additionné sur 20 jours de Bourse, il montre si le secteur a fait mieux ou moins bien que prévu après l'événement.
+
+## Ce que disent les chiffres
+
+| Événement | Panier tech, écart au rendement attendu sur 20 jours | Probabilité d'un écart aussi grand à une date au hasard | Secteurs sur 49 avec un mouvement significatif (2,5 attendus par hasard) |
+|---|---|---|---|
+| ChatGPT | -0,6 % | 64 % | 1 |
+| GPT-4 | -0,4 % | 73 % | 0 |
+| Résultats Nvidia | +0,7 % | 61 % | 2 |
+
+Le panier tech (semi-conducteurs, logiciels, matériel, services informatiques) a été choisi avant de regarder les résultats. Ses mouvements sont de la taille de ceux des jours ordinaires : un écart au moins aussi grand apparaît à 61 % à 73 % des dates tirées au hasard. Sur les 49 secteurs, le nombre de mouvements « significatifs » correspond à ce que produit le hasard.
+
+Le seul signal de court terme : après les résultats de Nvidia, le panier tech gagne 1,4 % en cinq jours (non significatif), et le secteur de l'équipement électronique gagne 4,6 %, en partie parce que Nvidia fait partie de ce secteur.
 
 ## Niveau de confiance : moyen
-Le résultat nul au niveau des secteurs résiste à un test placebo et à un contrôle des tests multiples. Il n'exclut pas des effets inférieurs à environ 4 % sur un mois, ni des effets importants au niveau des entreprises, dilués dans les portefeuilles sectoriels.
 
-## Principaux résultats
-| Événement (jour 0) | Rendement anormal cumulé à 20 jours du panier tech* | P-value placebo | Secteurs significatifs à 5 % (attendus par hasard : 2,5 sur 49) |
-|---|---|---|---|
-| Sortie de ChatGPT (30 nov. 2022) | −0,6 % | 0,64 | 1 |
-| Sortie de GPT-4 (14 mars 2023) | −0,4 % | 0,73 | 0 |
-| Résultats Nvidia T1 2024 fiscal (25 mai 2023) | +0,7 % | 0,61 | 2 |
+Le résultat nul résiste au test des dates au hasard et au contrôle du hasard. Il ne peut pas exclure un effet inférieur à environ 4 % sur un mois, et il ne voit pas les effets qui se compensent à l'intérieur d'un secteur.
 
-*Équipondéré : semi-conducteurs et équipement électronique, logiciels, matériel informatique, services aux entreprises ; fixé avant de regarder les résultats.
+## Ce qu'apporte la recherche publiée
 
-- **Seul signal de court terme, après les résultats de Nvidia :** le panier tech gagne +1,4 % en 5 jours (t = 1,8, non significatif à 5 %). Le secteur de l'équipement électronique, qui inclut les semi-conducteurs, gagne +4,6 % (t = 2,6), mais Nvidia fait partie de ce portefeuille : une partie du mouvement est mécanique.
-- **Pas plus de « gagnants » que le hasard :** les tests binomiaux sur le nombre de secteurs significatifs donnent p = 0,92, 1,00 et 0,71 pour les trois événements.
-- **Les rendements anormaux sont mesurés par rapport à un modèle Fama-French à 5 facteurs** estimé sur une même fenêtre avant ChatGPT : les effets du marché, de la taille, du style value, de la rentabilité et de l'investissement sont retirés.
-
-## Ce que dit la littérature
-- **Eisfeldt, Schubert et Zhang (2023), « Generative AI and Firm Values », NBER WP 31222.** Avec une mesure de l'exposition à l'IA générative entreprise par entreprise, fondée sur les métiers de leurs salariés, ils trouvent qu'un portefeuille long-court « Artificial-Minus-Human » a gagné environ 5 % dans les deux semaines suivant la sortie de ChatGPT, les prix s'ajustant sur plusieurs semaines. Leur mesure varie *à l'intérieur* des secteurs : regrouper les entreprises en portefeuilles sectoriels peut l'annuler. Cela concorde avec notre résultat nul au niveau sectoriel et soutient la recommandation de travailler au niveau des entreprises.
-- **Harvey, Liu et Zhu (2016), « ...and the Cross-Section of Expected Returns », Review of Financial Studies.** Tester de nombreux portefeuilles à la fois multiplie les fausses découvertes ; d'où notre contrôle des tests multiples.
+Eisfeldt, Schubert et Zhang (2023, NBER) mesurent l'exposition à l'IA entreprise par entreprise, à partir des métiers de leurs salariés. Un portefeuille acheteur des entreprises les plus exposées et vendeur des moins exposées a gagné environ 5 % dans les deux semaines suivant la sortie de ChatGPT. Leur exposition varie à l'intérieur des secteurs, ce qui explique que les moyennes sectorielles ne montrent rien. Harvey, Liu et Zhu (2016) montrent pourquoi tester de nombreux portefeuilles à la fois exige un contrôle du hasard, comme ici.
 
 ## Ce qui me ferait changer d'avis
-- Un lien positif et significatif entre les rendements anormaux des secteurs et un score publié d'exposition à l'IA (étape 2 de l'étude).
-- Des preuves, au niveau des entreprises, que les entreprises exposées à l'IA ont fait mieux que leur propre secteur autour de ces événements (Eisfeldt et al. 2023 en trouvent pour ChatGPT ; les reproduire est le prolongement naturel).
+
+- Un lien net entre la réaction de chaque secteur et un score publié d'exposition à l'IA (prochaine étape de l'étude).
+- Des preuves au niveau des entreprises, reproduites sur ces trois événements, que les entreprises exposées ont battu leur propre secteur.
 
 ## Limites
-- Actions cotées aux États-Unis uniquement ; les portefeuilles pondérés par la capitalisation sont dominés par quelques géants (un seul constructeur pèse sur le portefeuille automobile).
-- Actualité macroéconomique dans les fenêtres : inflation américaine et réunion de la Fed (13-14 déc. 2022) ; accord sur le plafond de la dette américaine (fin mai - début juin 2023), qui peut expliquer la hausse des secteurs cycliques après l'événement Nvidia.
-- Les bêtas estimés en 2022 ont pu dériver à la mi-2023.
-- Effet minimal détectable pour le panier tech ≈ 4 % sur 20 jours (puissance de 80 %, test bilatéral à 5 %), compte tenu de sa volatilité résiduelle.
+
+Actions américaines uniquement. Les portefeuilles sectoriels sont pondérés par la taille, donc quelques géants pèsent lourd. D'autres nouvelles tombent dans les fenêtres (inflation américaine et réunion de la Fed mi-décembre 2022, accord sur le plafond de la dette américaine fin mai 2023), et les sensibilités du modèle ont été estimées en 2022.
 
 ## Prochaine étape
-Construire le score d'exposition à l'IA par secteur à partir d'une source publiée et lancer le test en coupe (étape 2), pour attribuer la hausse des secteurs cycliques après les résultats de Nvidia soit à l'infrastructure de l'IA, soit à l'actualité macroéconomique.
+
+Rapporter un score publié d'exposition à l'IA aux 49 secteurs et tester si les secteurs les plus exposés ont davantage réagi.

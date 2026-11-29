@@ -1,64 +1,83 @@
 # Decision Lab
 
-🇬🇧 English · 🇫🇷 [Français](README.fr.md)
+English | [Français](README.fr.md)
 
-**Applied econometrics for business decisions.** Each study starts from a vague executive question, turns it into a testable hypothesis on public data, and ends with a one-page decision memo, including what the analysis *cannot* conclude.
+I'm Maxime Cambione, a master's student in business and data analytics (applied economics and econometrics) at Université Grenoble Alpes, on a work-study contract at the French national health insurance fund in Isère. This repository collects short studies built the way a bank or a consulting firm would use them. Each one starts from a vague question a manager might ask, answers it with public data and standard econometric tools, and ends with a one-page decision memo that also says what the analysis cannot conclude.
 
-*Maxime Cambione — MSc Business & Data Analytics (applied economics & econometrics), Université Grenoble Alpes. Work-study at CPAM de l'Isère (French national health insurance): process audits, Python/VBA automation, dashboards.*
+New to the vocabulary? Every technical term is explained in the [glossary](GLOSSARY.md).
 
----
+## The studies in one minute
 
-## Findings
+| Study | Question | Answer | Read |
+|---|---|---|---|
+| 02 | US mortgages made in 2024: how many will default, and how many in a severe recession? | 1.7% within two years in the central case, at least 8.3% if house prices fall 30% | [Memo](studies/02_credit_risk/memo.md) |
+| 01 | Did the stock market reprice whole industries when ChatGPT came out? | No. Industry prices did not move more than chance would produce; the effect showed up company by company | [Memo](studies/01_genai_repricing/memo.md) |
+| 03 | Which French companies are at risk of insolvency? | In preparation, with company accounts and insolvency notices published as open data | |
 
-### 02 — Mortgages originated in 2024: how much risk, and under stress?
-![Projected default rate by scenario](studies/02_credit_risk/results/proj_scenarios.png)
+## Study 02: mortgage default risk
 
-A logit model trained on 2007 and 2012 Freddie Mac loans, validated on 2017 and recalibrated on 2024, projects a 24-month default rate of **1.7%** for the 2024 vintage (70% above 2017), rising to **at least 8.3%** under the Federal Reserve's 2026 severely adverse scenario (house prices −30%). The riskiest 20% of loans carry 64% of expected defaults. A gradient-boosting challenger ranks borrowers no better out of time and underestimates default rates by half.
-→ [Memo](studies/02_credit_risk/memo.md) · [Model card](studies/02_credit_risk/model_card.md) · [Method & results](studies/02_credit_risk/README.md)
+**Context.** In our data, mortgages made in 2024 carry a median interest rate of 6.6%, higher than in 2007, and their borrowers spend a larger share of income on debt (median 40%, against 36% in 2017). A bank's risk committee wants to know whether to worry, and about which loans.
 
-### 01 — Did markets price generative AI at the industry level?
-![Tech basket abnormal returns around GenAI events](studies/01_genai_repricing/results/tech_basket_ci.png)
+**What I did.** I used 200,000 real US mortgages published by Freddie Mac (50,000 per year for 2007, 2012, 2017 and 2024), each followed month by month until June 2026. I trained a model on loans from 2007 and 2012, checked it on 2017 loans it had never seen, then applied it to 2024 loans.
 
-Around ChatGPT's release, GPT-4's release and Nvidia's May 2023 results, a pre-specified AI tech basket shows **no abnormal repricing** once standard risk factors are controlled for, and the number of "significant" industries is no larger than chance. Firm-level studies do find repricing: the theme was priced within industries, not across them.
-→ [Memo](studies/01_genai_repricing/memo.md) · [Method & data](studies/01_genai_repricing/README.md)
+![Share of loans in default within 2 years, by year the loan was made](studies/02_credit_risk/results/default_rate_by_vintage.png)
 
----
+Loans made just before the 2008 crisis defaulted six times more often than loans made in 2012 or 2017. The 2024 loans are already above 2017. The 2024 bar covers loans made between January and August 2024, the only ones observed for a full two years.
 
-## Studies
+**What the model finds.** Risk depends mostly on two things: the borrower's credit score and the size of the down payment. A borrower with a fair credit score who put down less than 5% is about 90 times more likely to default than one with an excellent score who put down 40% or more.
 
-| # | Executive question | Method | Data (public) | Status |
-|---|---|---|---|---|
-| 01 | Did markets reprice industries for generative AI? | Event study (Fama-French 5 factors), placebo inference, multiple-testing control | Kenneth French Data Library | ✅ [Memo](studies/01_genai_repricing/memo.md) |
-| 02 | Which mortgages will default, and how many in a severe downturn? | Logit vs gradient boosting, out-of-time validation, recalibration, Fed stress scenario, model card | Freddie Mac Single-Family Loan-Level Dataset, FHFA HPI | ✅ [Memo](studies/02_credit_risk/memo.md) |
-| 03 | Which French companies are at risk of insolvency? | Default prediction from financial statements, out-of-time validation | INPI annual accounts, BODACC insolvency notices, INSEE SIRENE, Banque de France | 🔜 Next |
-| — | Does AI adoption speed up pharma R&D? (MSc thesis) | Difference-in-differences | PatentsView (USPTO) | Thesis done, memo to come |
+![Projected chance of default within 2 years for 2024 loans, by credit score and down payment](studies/02_credit_risk/results/pd_heatmap_2024.png)
+
+**Under stress.** If house prices fell by 30%, as in the US Federal Reserve's 2026 stress scenario, two thirds of 2024 borrowers would owe more than their home is worth, and the default rate would rise to at least 8.3%. "At least", because the model does not capture the job losses that come with a recession.
+
+**What else I learned.** A popular machine-learning method (gradient boosting) did no better than a simple logistic regression on years it had not seen, and it underestimated defaults by half. I kept the regression.
+
+[Decision memo](studies/02_credit_risk/memo.md) · [Full study](studies/02_credit_risk/README.md) · [Model card](studies/02_credit_risk/model_card.md)
+
+## Study 01: did markets price generative AI by industry?
+
+**Context.** When ChatGPT came out in November 2022, many investors asked which sectors would win or lose. If the market had repriced whole sectors, an asset manager could play the theme by over- or under-weighting industries.
+
+**What I did.** I measured how 49 US industries moved after three events (ChatGPT's release, GPT-4's release, Nvidia's May 2023 results), compared with what a standard model of stock returns expected. Then I compared these moves with the same calculation on 200 random dates when nothing special happened.
+
+![Abnormal returns of an AI tech basket around three events, with 95% confidence intervals](studies/01_genai_repricing/results/tech_basket_ci.png)
+
+**What I found.** A basket of tech industries (chips, software, hardware, IT services) shows no abnormal move: every confidence interval in the chart crosses zero. Out of 49 industries, the number of "significant" moves is what chance alone would produce. A published study that measures AI exposure company by company does find a strong effect, so the market priced AI inside industries rather than across them.
+
+[Decision memo](studies/01_genai_repricing/memo.md) · [Full study](studies/01_genai_repricing/README.md)
 
 ## How I work
 
-Every study follows the same 8-step method → [FRAMEWORK.md](FRAMEWORK.md)
+Each study follows the same eight steps, described in [FRAMEWORK.md](FRAMEWORK.md): restate the decision behind the question, choose the indicators, decide whether the question is descriptive, predictive or causal, check what makes the comparison valid, audit the data, estimate, stress-test the result, and write it up with its limits.
 
-1. Restate the **decision** behind the question
-2. Build the **KPI tree**
-3. Classify the question: descriptive, predictive, **causal** or prescriptive
-4. Make the **identification** assumptions explicit, and test them
-5. **Audit** the data
-6. **Estimate**, reporting effects in business units
-7. Stress-test: **placebo**, alternative specifications, power
-8. **Govern & communicate**: model card, AI log, one-page memo
+I use AI tools (Claude) to write code and documentation faster. Each study has an `ai_log.md` listing what the AI produced, how I checked it, and the errors I found. In study 02, a first version overstated the 2024 default rate (2.7% instead of 1.7%) because of how unfinished loans were counted.
 
-**On AI tools:** I use LLMs to go faster (code drafts, documentation). Every AI contribution is logged with how it was verified and what was wrong. See [ai_log.md](studies/01_genai_repricing/ai_log.md).
+## What the repository contains
 
-## Skills demonstrated
+```
+decision-lab/
+├── README.md, README.fr.md      this page, in English and French
+├── GLOSSARY.md, GLOSSAIRE.md    plain-language definitions
+├── FRAMEWORK.md                 the 8-step method
+├── templates/                   memo and model card templates
+└── studies/
+    ├── 01_genai_repricing/      memo, README, code (src/), results (results/)
+    └── 02_credit_risk/          memo, model card, README, code, results
+```
 
-| Area | Evidence in this repo |
+Start with a memo (one page), then the study README for the method, then the code.
+
+## Skills shown here
+
+| Area | Where to see it |
 |---|---|
-| Causal inference & econometrics | Event study, factor models, placebo tests, multiple-testing control, minimum detectable effect |
-| Credit risk modelling | PD scorecard, out-of-time validation, calibration, challenger models, stress testing with a supervisory scenario |
-| Turning vague questions into decisions | Decision memos with recommendation, confidence level and "what would change my mind" |
-| Model governance | Model card template (model-risk management, EU AI Act), AI usage log |
-| Engineering | Reproducible Python pipeline (uv), tested on simulated data with a known effect |
+| Econometrics and causal inference | Event study, factor models, placebo tests, multiple-testing control (study 01) |
+| Credit risk modelling | Default model, validation on later years, recalibration, challenger model, stress test (study 02) |
+| Turning a vague question into a decision | The memos: recommendation first, confidence level, what would change my mind |
+| Model governance | Model card, AI log, limits stated in every study |
+| Reproducible code | Python pipelines run with `uv`, tested on simulated data with a known answer |
 
-**Stack:** Python (pandas, statsmodels, scikit-learn) · R (fixest) · SQL · Excel/VBA · Power BI · Git
+Tools: Python (pandas, statsmodels, scikit-learn), R, SQL, Excel/VBA, Power BI, Git.
 
 ## Reproduce
 
@@ -71,4 +90,5 @@ uv run python studies/02_credit_risk/src/load.py
 uv run python studies/02_credit_risk/src/model.py
 uv run python studies/02_credit_risk/src/challenger.py
 uv run python studies/02_credit_risk/src/project.py
+uv run python studies/02_credit_risk/src/context_charts.py
 ```
