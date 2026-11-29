@@ -1,7 +1,7 @@
 # Decision memo — Did markets reprice industries for generative AI?
 
 **To:** Head of sector allocation (asset manager) · **From:** Maxime Cambione · **Date:** November 2026
-**Study:** [01_genai_repricing](README.md) · **Data:** Kenneth French Data Library (49 US industry portfolios, Fama-French 5 factors, daily)
+**Study:** [01_genai_repricing](README.md) · **Data:** Kenneth French Data Library (49 US industry portfolios, Fama-French 5 factors, daily) · 🇫🇷 [Version française](memo.fr.md)
 
 ## Recommendation
 **Do not use industry-level "AI exposure" tilts as a way to capture the generative-AI theme.** Around the three key AI events of 2022-23, US industry portfolios, including a pre-specified tech basket, show no abnormal repricing beyond what chance produces. The effect, where it exists, sits at the level of a few firms, so it should be captured by stock selection rather than by sector allocation.

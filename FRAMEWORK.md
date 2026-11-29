@@ -1,5 +1,7 @@
 # From a vague question to a decision — my 8-step method
 
+🇬🇧 English · 🇫🇷 [Français](FRAMEWORK.fr.md)
+
 Stakeholders rarely ask well-posed questions. "Is AI a threat for our clients?" or "Why are margins down?" are starting points, not specifications. This is the method I apply to each one.
 
 ## 1. Restate the decision
