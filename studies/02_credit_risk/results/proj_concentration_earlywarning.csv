@@ -1,0 +1,6 @@
+,value
+riskiest_10pct_share_of_expected_defaults,0.4465
+riskiest_20pct_share_of_expected_defaults,0.6440
+incomplete_loans,29038.0000
+defaults_observed_so_far,360.0000
+auc_vs_defaults_so_far,0.8088

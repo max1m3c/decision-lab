@@ -1,0 +1,2 @@
+loans,defaults,observed_rate,ci95_low,ci95_high,raw_model_rate,intercept_shift_logodds
+20942,358,0.01709,0.01538,0.01894,0.01572,0.08801

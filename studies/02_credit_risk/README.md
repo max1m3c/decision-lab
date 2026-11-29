@@ -57,7 +57,27 @@ Known data points:
 - `results/challenger_performance.csv`, `challenger_calibration_2017.png` — logit vs gradient boosting (free and monotone)
 - `results/gbm_permutation_importance.csv` — which variables drive the GBM (AUC drop, 2017)
 - `results/winners_losers_2017.csv` — who gets a lower/higher PD when switching from logit to GBM
-- next: model card, 2024 projection and stress test
+- `results/proj_*.csv`, `proj_scenarios.png` — 2024 projection: recalibration, scenarios, decomposition, segments, states, concentration
+- next: model card and one-page decision memo
+
+### 2024 projection and stress test (Logit B, recalibrated)
+**Method, grounded in the literature**
+1. *Recalibration.* Default models drift when the lending environment changes (Rajan, Seru & Vig 2015; Kiefer & Mayock 2020), and EBA/GL/2017/16 asks for PDs calibrated on representative recent data with a margin of conservatism. The intercept is shifted so that the mean PD matches the observed 24-month default rate of the 2024 loans with a complete window (1.71%, 95% CI 1.54-1.89%); the CI is carried as an uncertainty band.
+2. *Baseline.* Realized state house prices up to the last FHFA quarter, then +1.6% a year (FHFA HPI, January 2026).
+3. *Stress.* The 2024 book facing a shock during its first 24 months: house prices −10% and −30% (2026 Federal Reserve severely adverse scenario). Training data include declines down to −46%, so the model is not extrapolating.
+4. *Lower bound.* The Fed scenario also raises unemployment to 10%. The model has no unemployment channel, and cash-flow shocks drive most defaults (Elul et al. 2010; Ganong & Noel 2023), so stressed PDs are a lower bound.
+
+| Scenario | 24-month PD | 95% band | Loans underwater (mark-to-market LTV > 100%) |
+|---|---|---|---|
+| Baseline | 1.7% | 1.5-1.8% | 0% |
+| House prices −10% | 3.6% (×2.1) | 3.2-3.9% | 24% |
+| Fed severely adverse, house prices −30% | **8.3% (×5.0)** | 7.6-9.0% | 67% |
+
+**Why is 2024 riskier than 2017 (1.0%)?** Re-scoring 2024 borrowers in the 2017 house-price environment gives 1.3%: about 0.3 point comes from the borrower mix (higher DTI, more high-LTV loans) and 0.4 point from slower house-price growth (+5% over 24 months instead of +12%).
+
+**Where the risk sits (baseline):** the riskiest 10% of loans carry 45% of expected defaults, the riskiest 20% carry 64%. FICO 620-699 with LTV above 90% reach 7-11% PD at baseline and 20%+ under the Fed scenario; first-time buyers (38% of the book) have a PD of 2.2% vs 1.4% for others. Highest-PD states at baseline: Florida, Louisiana, Texas.
+
+**Early-warning check:** on the 29,000 loans whose window is not complete yet, the model ranks the 360 defaults observed so far with an AUC of 0.81.
 
 ### Challenger result: gradient boosting does not beat the logit out of time
 | Model | AUC train | AUC 2017 | Predicted / observed, 2017 | Predicted / observed, 2024 |

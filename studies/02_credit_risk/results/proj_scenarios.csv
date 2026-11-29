@@ -1,0 +1,4 @@
+scenario,mean_hpa_24m_%,share_mtm_ltv_over_100,pd_24m,pd_low,pd_high,expected_defaults_per_10k_loans,upb_weighted_pd,multiple_of_baseline
+baseline,5.41887,0.00014,0.01660,0.01494,0.01840,166.03691,0.01640,1.00000
+house prices -10%,-10.00000,0.23495,0.03562,0.03222,0.03926,356.23198,0.03422,2.14550
+Fed severely adverse: house prices -30%,-30.00000,0.67219,0.08283,0.07567,0.09035,828.27176,0.08029,4.98848
