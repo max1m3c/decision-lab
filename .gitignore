@@ -2,3 +2,8 @@ data/raw/
 .venv/
 __pycache__/
 .DS_Store
+memo.html
+memo_files/
+*.html
+test.r
+.Rhistory
