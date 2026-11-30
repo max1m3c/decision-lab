@@ -24,6 +24,8 @@ New to the vocabulary? Every technical term is explained in the [glossary](GLOSS
 
 **What I found.** The model ranks companies well (AUC 0.84 on 2024 accounts): the riskiest 10% concentrate 54% of the insolvencies that followed. Low liquidity, losses and thin equity are the strongest warning signs. Here gradient boosting beats the scorecard regression, the opposite of study 02. For accounts closed in 2025, projected risk is highest in hotels and restaurants, construction, manufacturing and transport.
 
+A second version scores every company on a fixed date and adds one public signal: how long ago its latest accounts closed. Companies whose accounts are more than 18 months old fail about three times as often (2.9% against 0.8%), and the ranking improves from an AUC of 0.82 to 0.84 on 2024. Projection for 2026: about 14,000 insolvencies among 949,000 companies.
+
 [Decision memo](studies/03_french_firms/memo.md) · [Full study](studies/03_french_firms/README.md)
 
 ## Study 02: mortgage default risk

@@ -1,0 +1,7 @@
+model,sample,companies,defaults,observed_rate,pred_to_obs,auc,defaults_in_top10pct
+without filing signals,test 2024,984213,14206,0.0144,0.8064,0.8193,0.4534
+without filing signals,check 2025,967343,13715,0.0142,0.8056,0.8103,0.4288
+with filing signals,test 2024,984213,14206,0.0144,0.8989,0.8421,0.4980
+with filing signals,check 2025,967343,13715,0.0142,0.9351,0.8286,0.4664
+with filing signals + sector insolvency trend,test 2024,984213,14206,0.0144,0.9420,0.8414,0.4955
+with filing signals + sector insolvency trend,check 2025,967343,13715,0.0142,0.9824,0.8283,0.4666

@@ -62,8 +62,29 @@ Ce qui compte le plus pour le modèle (perte d'AUC quand on mélange une variabl
 
 Les entreprises de 2 à 10 ans sont les plus exposées (0,8 % à 0,9 %), celles de plus de 20 ans les moins exposées (0,6 %).
 
+## Version 2 : noter toutes les entreprises, y compris celles qui ont cessé de déposer leurs comptes
+
+La version 1 suivait chaque dépôt de comptes : une entreprise qui cessait de déposer avant sa défaillance devenait invisible. La version 2 note chaque entreprise à date fixe, comme une banque revoit son portefeuille : ses derniers comptes disponibles, leur ancienneté et le nombre de comptes déposés sur les quatre dernières années. Les entreprises déjà en procédure ou enregistrées comme cessées sont exclues. Les dates de notation sont le 1er juillet de chaque année de 2018 à 2025 ; le modèle apprend sur 2018 et 2023, est testé sur 2024 et vérifié sur 2025.
+
+Cela couvre environ 14 000 défaillances par an, contre environ 5 500 dans la version 1.
+
+![Taux de défaillance selon l'ancienneté des derniers comptes](results/v2_default_rate_by_filing_delay.png)
+
+Une entreprise dont les derniers comptes ont plus de 18 mois a environ trois fois plus de risques d'entrer en procédure dans l'année (2,9 % contre 0,8 % à 1,0 %). L'ancienneté des derniers comptes devient la variable la plus importante du modèle.
+
+| Modèle (gradient boosting) | AUC 2024 | AUC 2025 | Part des défaillances dans les 10 % les plus risqués, 2024 | Prédit / observé, 2025 |
+|---|---|---|---|---|
+| Comptes seuls | 0,82 | 0,81 | 45 % | 0,81 |
+| Plus signaux de dépôt (retenu) | 0,84 | 0,83 | 50 % | 0,94 |
+| Plus tendance sectorielle des défaillances | 0,84 | 0,83 | 50 % | 0,98 |
+
+La tendance sectorielle (ouvertures de procédures dans le secteur sur les six mois précédents, d'après le BODACC) n'améliore pas le classement mais rapproche le niveau prédit de la réalité. Jacobson, Lindé et Roszbach (2013) observent la même chose sur les entreprises suédoises : les données d'entreprise classent, les facteurs macroéconomiques sont nécessaires pour le niveau général du risque.
+
+Projection au 1er janvier 2026, recalée sur les résultats 2025 : 949 000 entreprises, risque moyen de 1,5 % sur 2026, environ 14 000 défaillances attendues ; les 10 % les plus risquées en portent 51 %. Parmi les 10 107 entreprises au chiffre d'affaires d'au moins 50 millions d'euros, 0,5 % étaient entrées en procédure fin novembre 2026 ; parmi les 200 que le modèle classait les plus risquées, 6 %, soit environ douze fois plus. La liste nominative ne figure pas dans ce dépôt.
+
 ## Limites
 
+- Le fichier des comptes ne donne pas la date de dépôt. Aux dates passées, des comptes déposés en retard apparaissent déjà : le signal d'ancienneté des comptes est donc mesuré avec une certaine erreur.
 - Seule environ une entreprise sur trois entrant en procédure collective a déjà publié des comptes en open data. Beaucoup d'entreprises défaillantes sont très petites, déposent leurs comptes en confidentialité, ou cessent de les déposer avant la défaillance. Le modèle couvre les entreprises qui publient leurs comptes, et ses taux ne sont pas des taux de défaillance nationaux.
 - Deux fichiers quotidiens du BODACC de 2024 sont dans un format illisible (2 jours de publication sur environ 255).
 - Le secteur, la date de création et la forme juridique viennent du fichier SIRENE actuel, pas de la date de clôture.
@@ -72,6 +93,7 @@ Les entreprises de 2 à 10 ans sont les plus exposées (0,8 % à 0,9 %), celles 
 
 ## La recherche et les sources derrière les choix
 
+- Jacobson, Lindé et Roszbach (2013, *Journal of the European Economic Association*) : les données d'entreprise classent, les facteurs macroéconomiques fixent le niveau du risque.
 - Altman (1968) et Ohlson (1980) ont fondé l'usage des ratios financiers (endettement, liquidité, rentabilité) pour prédire la défaillance des entreprises ; les ratios utilisés ici appartiennent aux mêmes familles.
 - Le projet public « Signaux faibles » calcule les ratios financiers utilisés ici à partir des dépôts INPI, pour détecter les entreprises en difficulté.
 - Les analyses du Trésor et de la Banque de France sur les défaillances pendant et après le Covid justifient l'exclusion des comptes 2018-2021 de l'apprentissage.

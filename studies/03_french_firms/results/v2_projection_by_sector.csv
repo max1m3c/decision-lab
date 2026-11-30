@@ -1,0 +1,22 @@
+sector,companies,mean_pd,name
+A,10447,0.00810,Agriculture
+B,1056,0.00339,Mining
+C,59511,0.01800,Manufacturing
+D,14391,0.00149,Energy
+E,3831,0.01139,Water & waste
+F,109706,0.02690,Construction
+G,181190,0.01622,Trade
+H,31562,0.02294,Transport
+I,65442,0.02283,Hotels & restaurants
+J,34206,0.01372,Information & communication
+K,134548,0.00662,Finance & insurance
+L,63305,0.00623,Real estate
+M,127609,0.00939,Professional services
+N,53244,0.01459,Administrative services
+O,31,0.00556,
+P,10596,0.01975,Education
+Q,18692,0.00812,Health & social work
+R,9447,0.01507,Arts & leisure
+S,18741,0.02236,Other services
+T,1,0.00498,
+unknown,1006,0.00961,

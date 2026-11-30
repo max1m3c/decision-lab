@@ -24,6 +24,8 @@ Un terme technique vous échappe ? Ils sont tous expliqués dans le [glossaire](
 
 **Ce que j'ai trouvé.** Le modèle classe bien les entreprises (AUC de 0,84 sur les comptes 2024) : les 10 % les plus risquées concentrent 54 % des défaillances qui ont suivi. Une liquidité faible, des pertes et des fonds propres minces sont les signaux d'alerte les plus forts. Ici, le gradient boosting fait mieux que la régression, l'inverse de l'étude 02. Pour les comptes clos en 2025, le risque projeté est le plus élevé dans l'hôtellerie-restauration, la construction, l'industrie et le transport.
 
+Une deuxième version note toutes les entreprises à date fixe et ajoute un signal public : l'ancienneté de leurs derniers comptes. Les entreprises dont les comptes ont plus de 18 mois font défaut environ trois fois plus souvent (2,9 % contre 0,8 %), et le classement passe d'une AUC de 0,82 à 0,84 sur 2024. Projection 2026 : environ 14 000 défaillances sur 949 000 entreprises.
+
 [Note de décision](studies/03_french_firms/memo.fr.md) · [Étude complète](studies/03_french_firms/README.fr.md)
 
 ## Étude 02 : le risque de défaut des crédits immobiliers

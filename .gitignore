@@ -10,3 +10,4 @@ test.r
 PROFILE_README.md
 data/processed/
 .env
+data/private/

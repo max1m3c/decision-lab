@@ -62,8 +62,29 @@ What matters most to the model (loss of AUC when a variable is shuffled): the li
 
 Companies aged 2 to 10 years are the most exposed (0.8% to 0.9%), companies over 20 years the least (0.6%).
 
+## Version 2: scoring every company, including those that stopped filing
+
+Version 1 followed each set of accounts, so a company that stopped filing before it failed was invisible. Version 2 scores every company on a fixed date, as a bank reviews its portfolio: its latest available accounts, how long ago they closed, and how many accounts it filed in the last four years. Companies already in proceedings or recorded as ceased are left out. Scoring dates are 1 July of each year from 2018 to 2025; the model learns on 2018 and 2023, is tested on 2024 and checked on 2025.
+
+This covers about 14,000 insolvencies a year, against about 5,500 in version 1.
+
+![Insolvency rate by months since the latest accounts](results/v2_default_rate_by_filing_delay.png)
+
+A company whose latest accounts are more than 18 months old is about three times as likely to enter proceedings in the next year (2.9% against 0.8% to 1.0%). The months since the latest accounts become the strongest variable in the model.
+
+| Model (gradient boosting) | AUC, 2024 | AUC, 2025 | Share of insolvencies in the riskiest 10%, 2024 | Predicted / observed, 2025 |
+|---|---|---|---|---|
+| Accounts only | 0.82 | 0.81 | 45% | 0.81 |
+| Plus filing signals (kept) | 0.84 | 0.83 | 50% | 0.94 |
+| Plus sector insolvency trend | 0.84 | 0.83 | 50% | 0.98 |
+
+The sector insolvency trend (openings in the sector over the previous six months, from the BODACC) does not improve the ranking but brings the predicted level closer to reality. Jacobson, Lindé and Roszbach (2013) report the same pattern on Swedish firms: firm-level data rank companies, macroeconomic factors are needed for the overall level of risk.
+
+Projection from 1 January 2026, recalibrated on 2025 outcomes: 949,000 companies, average risk 1.5% over 2026, about 14,000 expected insolvencies; the riskiest 10% carry 51% of them. Among the 10,107 companies with sales of EUR 50 million or more, 0.5% had entered proceedings by late November 2026; among the 200 the model ranked riskiest, 6% had, about twelve times more. The list of named companies is kept off this repository.
+
 ## Limits
 
+- The open accounts file does not record when accounts were filed. At past scoring dates, accounts filed late already appear, so the filing-delay signal is measured with some error.
 - Only about one company in three entering insolvency proceedings has ever published accounts in the open data. Many failing companies are very small, file under confidentiality, or stop filing before they fail. The model covers companies that publish accounts, and its rates are not national insolvency rates.
 - Two daily BODACC files from 2024 are in a format that could not be read (2 of about 255 publication days).
 - Sector, creation date and legal form are taken from the current SIRENE file, not as of the closing date.
@@ -72,6 +93,7 @@ Companies aged 2 to 10 years are the most exposed (0.8% to 0.9%), companies over
 
 ## Research and sources behind the choices
 
+- Jacobson, Lindé and Roszbach (2013, *Journal of the European Economic Association*): firm-level data rank companies, macroeconomic factors set the level of risk.
 - Altman (1968) and Ohlson (1980) established the use of financial ratios (leverage, liquidity, profitability) to predict corporate failure; the ratios used here belong to the same families.
 - The French government's "Signaux faibles" project computes the financial ratios used here from INPI filings, to detect companies in difficulty.
 - French Treasury and Banque de France analyses of failures during and after COVID motivate leaving 2018-2021 accounts out of training.
@@ -86,6 +108,8 @@ Companies aged 2 to 10 years are the most exposed (0.8% to 0.9%), companies over
 | `src/prepare.py` | Slim copies of the large files |
 | `src/build.py` | One row per company and accounts, with the default indicator |
 | `src/model.py` | Models, tests, recalibration, projection, charts |
+| `src/build_scoring.py`, `src/model_scoring.py` | Version 2: scoring dates, filing signals, sector trend |
+| `src/private_watchlist.py` | Private list of named companies, kept on the local computer |
 | `results/` | Aggregated tables and charts only |
 
 ## Reproduce
@@ -98,4 +122,6 @@ uv run python studies/03_french_firms/src/parse_bodacc.py
 uv run python studies/03_french_firms/src/prepare.py
 uv run python studies/03_french_firms/src/build.py
 uv run python studies/03_french_firms/src/model.py
+uv run python studies/03_french_firms/src/build_scoring.py
+uv run python studies/03_french_firms/src/model_scoring.py
 ```
