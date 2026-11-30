@@ -15,11 +15,16 @@ Why these series (see the study README for the references):
 - VIX (CBOE via FRED): market stress and risk appetite, a proxy for the equity-market
   factor of Duffie et al. (2007) and the bond premium of Gilchrist and Zakrajšek (2012).
 
+FRED's website may cut scripted downloads; with a free FRED API key in .env (FRED_API_KEY=...)
+the script uses the official API instead.
+
 Usage: uv run python studies/03_french_firms/src/macro_download.py
 """
 from __future__ import annotations
 
 import io
+import json
+import os
 import ssl
 import subprocess
 import xml.etree.ElementTree as ET
@@ -64,7 +69,26 @@ def get(url: str) -> bytes:
         return out.stdout
 
 
+def fred_key() -> str | None:
+    """Free key from https://fred.stlouisfed.org/docs/api/api_key.html, stored as FRED_API_KEY
+    in the environment or in the repository's .env file (excluded from git)."""
+    if os.environ.get("FRED_API_KEY"):
+        return os.environ["FRED_API_KEY"]
+    env = ROOT / ".env"
+    if env.exists():
+        for line in env.read_text().splitlines():
+            if line.strip().startswith("FRED_API_KEY="):
+                return line.split("=", 1)[1].strip().strip('"')
+    return None
+
+
 def fred(sid: str) -> pd.DataFrame:
+    key = fred_key()
+    if key:  # official API: stable, not affected by the website's anti-bot protection
+        url = (f"https://api.stlouisfed.org/fred/series/observations?series_id={sid}&api_key={key}"
+               f"&file_type=json&observation_start={START}&frequency=m&aggregation_method=avg")
+        obs = json.loads(get(url))["observations"]
+        return pd.DataFrame({"date": [o["date"] for o in obs], "value": [o["value"] for o in obs]})
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={START}&fq=Monthly&fam=avg"
     d = pd.read_csv(io.BytesIO(get(url)))
     d.columns = ["date", "value"]
@@ -107,7 +131,7 @@ def main() -> None:
             d.to_csv(OUT / f"{name}.csv", index=False)
             print(f"{name:22s} {d['date'].iloc[0]} -> {d['date'].iloc[-1]}  ({len(d)} months)")
         except Exception as e:
-            print(f"{name:22s} FAILED: {e}")
+            print(f"{name:22s} FAILED ({type(e).__name__}); existing file kept")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Étude 03 : quelles entreprises françaises risquent la défaillance ?
 
-[English](README.md) | Français · [Note d'une page](memo.fr.md) · [Glossaire](../../GLOSSAIRE.md)
+[English](README.md) | Français · [Note d'une page](memo.fr.md) · [Article de recherche](paper.fr.md) · [Fiche du modèle (EN)](model_card.md) · [Glossaire](../../GLOSSAIRE.md)
 
 ## En bref
 

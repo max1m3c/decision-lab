@@ -24,7 +24,7 @@ New to the vocabulary? Every technical term is explained in the [glossary](GLOSS
 
 **What I found.** The company score ranks firms well on years it never saw (AUC 0.84 on 2024): the riskiest 10% concentrate half of the insolvencies that follow. Companies whose latest accounts are more than 18 months old fail about three times as often (2.9% against 0.8%). The sector model accounts for most of the rise since 2022: estimated up to 2023, it comes within 2% of the observed totals for 2024 and 2025, where a model without macro variables is 25% too low. A business climate 10 points lower raises insolvencies by about 15%. In a severe 2027 scenario (demand as weak as in 2009, rates and energy prices back up), insolvencies would be 24% above the baseline, with real estate, hotels and restaurants, and manufacturing hit hardest.
 
-[Decision memo](studies/03_french_firms/memo.md) · [Full study](studies/03_french_firms/README.md) · [Model card](studies/03_french_firms/model_card.md)
+[Decision memo](studies/03_french_firms/memo.md) · [Full study](studies/03_french_firms/README.md) · [Working paper, with equations](studies/03_french_firms/paper.md) · [Model card](studies/03_french_firms/model_card.md)
 
 ## Study 02: mortgage default risk
 

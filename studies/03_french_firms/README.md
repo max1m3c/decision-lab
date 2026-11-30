@@ -1,6 +1,6 @@
 # Study 03: which French companies are at risk of insolvency?
 
-English | [Français](README.fr.md) · [One-page memo](memo.md) · [Glossary](../../GLOSSARY.md)
+English | [Français](README.fr.md) · [One-page memo](memo.md) · [Working paper](paper.md) · [Model card](model_card.md) · [Glossary](../../GLOSSARY.md)
 
 ## In short
 
