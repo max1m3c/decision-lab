@@ -2,9 +2,9 @@ model,year,observed,predicted,error_total_%,mean_abs_error_by_sector_%
 "No macro (sector, season, support period)",2024,14042,10566,-24.8,27.8
 "No macro (sector, season, support period)",2025,13542,10362,-23.5,25.1
 "No macro (sector, season, support period)",2026 (Jan-Oct),10836,8055,-25.7,25.2
-With macro drivers,2024,14042,13773,-1.9,14.8
-With macro drivers,2025,13542,13797,1.9,15.9
-With macro drivers,2026 (Jan-Oct),10836,11997,10.7,18.3
+With macro drivers,2024,14042,13775,-1.9,14.8
+With macro drivers,2025,13542,13795,1.9,15.9
+With macro drivers,2026 (Jan-Oct),10836,11993,10.7,18.3
 Persistence (rate of the last 12 months),2024,14042,12545,-10.7,13.6
 Persistence (rate of the last 12 months),2025,13542,12290,-9.2,12.2
 Persistence (rate of the last 12 months),2026 (Jan-Oct),10836,9545,-11.9,12.2
