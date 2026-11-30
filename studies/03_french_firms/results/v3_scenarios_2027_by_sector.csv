@@ -1,40 +1,40 @@
 scenario,sector,name,insolvencies_2027,rate_2027_%,multiplier_vs_baseline
-Baseline,C,Manufacturing,1055.0,1.82,1.0
-Baseline,F,Construction,2584.0,2.48,1.0
-Baseline,G,Trade,2697.0,1.55,1.0
-Baseline,H,Transport,620.0,2.05,1.0
-Baseline,I,Hotels & restaurants,1349.0,2.17,1.0
-Baseline,J,Information & communication,435.0,1.34,1.0
-Baseline,L,Real estate,309.0,0.53,1.0
-Baseline,M,Professional services,1198.0,0.96,1.0
-Baseline,N,Administrative services,722.0,1.4,1.0
-Baseline,Q,Health & social work,118.0,0.65,1.0
-Baseline,R,Arts & leisure,154.0,1.72,1.0
-Baseline,S,Other services,346.0,2.02,1.0
-Baseline,other,Other sectors,1177.0,0.67,1.0
-Adverse,C,Manufacturing,1158.0,1.99,1.098
-Adverse,F,Construction,2821.0,2.7,1.092
-Adverse,G,Trade,2950.0,1.7,1.094
-Adverse,H,Transport,678.0,2.25,1.094
-Adverse,I,Hotels & restaurants,1488.0,2.4,1.103
-Adverse,J,Information & communication,476.0,1.47,1.094
-Adverse,L,Real estate,343.0,0.59,1.11
-Adverse,M,Professional services,1310.0,1.05,1.093
-Adverse,N,Administrative services,790.0,1.54,1.094
-Adverse,Q,Health & social work,129.0,0.71,1.093
-Adverse,R,Arts & leisure,168.0,1.88,1.091
-Adverse,S,Other services,379.0,2.21,1.095
-Adverse,other,Other sectors,1288.0,0.74,1.094
-Severe,C,Manufacturing,1317.0,2.27,1.248
-Severe,F,Construction,3191.0,3.06,1.235
-Severe,G,Trade,3344.0,1.92,1.24
-Severe,H,Transport,768.0,2.55,1.239
-Severe,I,Hotels & restaurants,1701.0,2.74,1.261
-Severe,J,Information & communication,539.0,1.66,1.239
-Severe,L,Real estate,394.0,0.67,1.275
-Severe,M,Professional services,1485.0,1.19,1.24
-Severe,N,Administrative services,896.0,1.74,1.241
-Severe,Q,Health & social work,146.0,0.8,1.237
-Severe,R,Arts & leisure,191.0,2.13,1.24
-Severe,S,Other services,430.0,2.5,1.243
-Severe,other,Other sectors,1460.0,0.84,1.24
+Baseline,C,Manufacturing,1069.0,1.84,1.0
+Baseline,F,Construction,2606.0,2.5,1.0
+Baseline,G,Trade,2720.0,1.56,1.0
+Baseline,H,Transport,625.0,2.07,1.0
+Baseline,I,Hotels & restaurants,1376.0,2.22,1.0
+Baseline,J,Information & communication,439.0,1.35,1.0
+Baseline,L,Real estate,312.0,0.53,1.0
+Baseline,M,Professional services,1208.0,0.97,1.0
+Baseline,N,Administrative services,728.0,1.42,1.0
+Baseline,Q,Health & social work,119.0,0.65,1.0
+Baseline,R,Arts & leisure,155.0,1.73,1.0
+Baseline,S,Other services,349.0,2.04,1.0
+Baseline,other,Other sectors,1187.0,0.68,1.0
+Adverse,C,Manufacturing,1175.0,2.02,1.099
+Adverse,F,Construction,2847.0,2.73,1.092
+Adverse,G,Trade,2978.0,1.71,1.095
+Adverse,H,Transport,684.0,2.27,1.094
+Adverse,I,Hotels & restaurants,1522.0,2.45,1.106
+Adverse,J,Information & communication,480.0,1.48,1.093
+Adverse,L,Real estate,347.0,0.59,1.112
+Adverse,M,Professional services,1322.0,1.06,1.094
+Adverse,N,Administrative services,797.0,1.55,1.095
+Adverse,Q,Health & social work,130.0,0.72,1.092
+Adverse,R,Arts & leisure,170.0,1.9,1.097
+Adverse,S,Other services,383.0,2.23,1.097
+Adverse,other,Other sectors,1300.0,0.74,1.095
+Severe,C,Manufacturing,1337.0,2.3,1.251
+Severe,F,Construction,3223.0,3.09,1.237
+Severe,G,Trade,3378.0,1.94,1.242
+Severe,H,Transport,776.0,2.57,1.242
+Severe,I,Hotels & restaurants,1744.0,2.81,1.267
+Severe,J,Information & communication,545.0,1.68,1.241
+Severe,L,Real estate,398.0,0.68,1.276
+Severe,M,Professional services,1500.0,1.2,1.242
+Severe,N,Administrative services,905.0,1.76,1.243
+Severe,Q,Health & social work,148.0,0.81,1.244
+Severe,R,Arts & leisure,192.0,2.15,1.239
+Severe,S,Other services,434.0,2.53,1.244
+Severe,other,Other sectors,1475.0,0.84,1.243

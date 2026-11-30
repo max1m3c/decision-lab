@@ -12,7 +12,7 @@ Cet article construit un modèle à deux niveaux du risque de défaillance des e
 
 Le premier niveau est une probabilité de défaut par entreprise. Je relie 6,6 millions de comptes annuels (2016-2025) à 410 000 ouvertures de procédures collectives publiées au BODACC (2018-2026), puis je note environ un million d'entreprises à dates fixes. Un modèle de gradient boosting entraîné sur 2018 et 2023 atteint une AUC hors période de 0,84 (2024) et 0,83 (2025). Le décile le plus risqué capte la moitié des défaillances qui suivent. La variable la plus informative est l'ancienneté des derniers comptes publiés : les entreprises dont les comptes ont plus de 18 mois font défaut environ trois fois plus souvent que celles qui déposent régulièrement (2,9 % contre 0,8 % à 1,0 %).
 
-Le second niveau est une régression de Poisson des défaillances mensuelles de 13 secteurs sur des séries macro-financières publiques décalées. Estimée jusqu'en décembre 2023, elle retrouve les totaux 2024 et 2025 à 2 % près. Les erreurs sont d'environ -25 % sans variables macro et de -10 % pour une simple persistance. En revanche, elle surestime 2026 de 11 %. Une baisse de 10 points du climat des affaires INSEE augmente les défaillances d'environ 15 %, un point d'Euribor 3 mois d'environ 4 % (12 % dans l'immobilier). Dans un scénario 2027 sévère calé sur 2009, les défaillances seraient 24 % au-dessus du scénario central.
+Le second niveau est une régression de Poisson des défaillances mensuelles de 13 secteurs sur des séries macro-financières publiques décalées. Estimée jusqu'en décembre 2023, elle retrouve les totaux 2024 et 2025 à 2 % près. Les erreurs sont d'environ -25 % sans variables macro et de -10 % pour une simple persistance. En revanche, elle surestime 2026 de 11 %. Une baisse de 10 points du climat des affaires INSEE augmente les défaillances d'environ 15 %, un point d'Euribor 3 mois d'environ 4 % (12 % dans l'immobilier). Dans un scénario 2027 sévère calé sur 2009, les défaillances seraient 25 % au-dessus du scénario central.
 
 **Mots-clés :** défaut des entreprises, procédures collectives, scoring de crédit, gradient boosting, régression de Poisson, stress test, liens macro-financiers, France.
 **Codes JEL :** G33, G21, C25, C53, E44.
@@ -350,11 +350,11 @@ Pour refléter l'incertitude sur les effets estimés, 300 vecteurs de coefficien
 
 | Scénario | Défaillances en 2027 | Intervalle à 90 % | vs central |
 |---|---|---|---|
-| Central | 12 765 | 12 317 à 13 217 | |
-| Défavorable | 13 978 | 13 310 à 14 737 | +9,5 % |
-| Sévère | 15 861 | 14 593 à 17 292 | +24,3 % |
+| Central | 12 894 | 12 429 à 13 374 | |
+| Défavorable | 14 134 | 13 513 à 14 890 | +9,6 % |
+| Sévère | 16 054 | 14 805 à 17 526 | +24,5 % |
 
-Dans le scénario central, le taux annuel reste autour de 1,4 %, comme en 2024-2026, contre 1,0 % en 2018-2019. Les taux du scénario central sont les plus élevés dans la construction (2,5 %), l'hôtellerie-restauration (2,2 %) et le transport (2,1 %). Dans le scénario sévère, les multiplicateurs vont de 1,24 (construction) à 1,25 (industrie), 1,26 (hôtellerie-restauration) et 1,28 (immobilier).
+Dans le scénario central, le taux annuel reste autour de 1,4 %, comme en 2024-2026, contre 1,0 % en 2018-2019. Les taux du scénario central sont les plus élevés dans la construction (2,5 %), l'hôtellerie-restauration (2,2 %) et le transport (2,1 %). Dans le scénario sévère, les multiplicateurs vont de 1,24 (construction) à 1,25 (industrie), 1,27 (hôtellerie-restauration) et 1,28 (immobilier).
 
 ### 6.4 Des scénarios par secteur aux probabilités par entreprise
 

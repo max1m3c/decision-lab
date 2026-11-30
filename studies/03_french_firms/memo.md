@@ -7,7 +7,7 @@ English | [Français](memo.fr.md) · [Full study](README.md) · [Model card](mod
 
 1. Put the riskiest tenth of client companies, as ranked by the model, on a watch list: they concentrate half of the insolvencies to come. Add any client whose latest accounts are more than 18 months old, whatever its score.
 2. Budget for about as many insolvencies in 2027 as in 2026, not for a return to pre-COVID levels: the rate is about 40% above 2018-2019 and the model's central scenario keeps it there.
-3. Hold provisions or capital for an adverse case about 10% above the central scenario, and check that the bank could absorb a severe case about 24% above it. Real estate, hotels and restaurants, and manufacturing are the most exposed to such a shock.
+3. Hold provisions or capital for an adverse case about 10% above the central scenario, and check that the bank could absorb a severe case about 25% above it. Real estate, hotels and restaurants, and manufacturing are the most exposed to such a shock.
 
 ## Context
 
@@ -21,9 +21,9 @@ French insolvency proceedings are published in the BODACC, and company accounts 
 | Same, 2024 and 2025 | 1.4% | observed |
 | Share of 2024 insolvencies among the riskiest 10% of companies | 50% | company model, test year |
 | Insolvency rate when the latest accounts are more than 18 months old | 2.9%, against 0.8% to 1.0% | observed, 2024 |
-| Insolvencies in 2027, central scenario (rate about 1.4%) | 12,800 (12,300 to 13,200) | sector model |
-| Adverse scenario (business climate 88, Euribor +1.5 points, gas x2, unemployment +1 point) | 14,000, +10% | sector model |
-| Severe scenario (business climate 78 as in 2009, Euribor +2.5 points, gas x3, unemployment +2 points) | 15,900, +24% | sector model |
+| Insolvencies in 2027, central scenario (rate about 1.4%) | 12,900 (12,400 to 13,400) | sector model |
+| Adverse scenario (business climate 88, Euribor +1.5 points, gas x2, unemployment +1 point) | 14,100, +10% | sector model |
+| Severe scenario (business climate 78 as in 2009, Euribor +2.5 points, gas x3, unemployment +2 points) | 16,100, +25% | sector model |
 
 Counts cover companies with recent published accounts, about one in five of the companies entering proceedings (14,000 of 68,000 in 2024).
 

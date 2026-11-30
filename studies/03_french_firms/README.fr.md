@@ -8,7 +8,7 @@
 
 1. **Quelles entreprises.** Un modèle par entreprise classe bien les sociétés sur des années qu'il n'a jamais vues (AUC 0,84) : les 10 % les plus risquées concentrent la moitié des défaillances qui suivent. Les entreprises qui cessent de déposer leurs comptes font défaut environ trois fois plus souvent.
 2. **Combien, et pourquoi.** Un modèle par secteur et par mois relie les défaillances au climat des affaires, aux taux d'intérêt, aux prix de l'énergie et au chômage. Il explique l'essentiel de la hausse depuis 2022 et, testé sur 2024 à 2026, tombe à 2 % du total observé en 2024 et 2025 et 11 % trop haut en 2026, contre environ 25 % trop bas sans variables macro.
-3. **Et si.** Dans un scénario 2027 sévère mais plausible (demande aussi faible qu'en 2009, taux en hausse, prix du gaz triplé), les défaillances seraient environ 24 % au-dessus du scénario central ; l'immobilier, l'hôtellerie-restauration et l'industrie sont les plus sensibles.
+3. **Et si.** Dans un scénario 2027 sévère mais plausible (demande aussi faible qu'en 2009, taux en hausse, prix du gaz triplé), les défaillances seraient environ 25 % au-dessus du scénario central ; l'immobilier, l'hôtellerie-restauration et l'industrie sont les plus sensibles.
 
 ## Pourquoi cette question
 
@@ -124,9 +124,9 @@ Deux secteurs réagissent plus que les autres, comme attendu : l'immobilier aux 
 
 | Scénario | Hypothèses | Défaillances en 2027 | Intervalle à 90 % | vs central |
 |---|---|---|---|---|
-| Central | Chaque série reste à sa dernière valeur | 12 800 | 12 300 à 13 200 | |
-| Défavorable | Climat des affaires à 88 (point bas 2012-2013), Euribor +1,5 point, prix du gaz x2, chômage +1 point | 14 000 | 13 300 à 14 700 | +10 % |
-| Sévère | Climat des affaires à 78 (2009), Euribor +2,5 points, prix du gaz x3, chômage +2 points | 15 900 | 14 600 à 17 300 | +24 % |
+| Central | Chaque série reste à sa dernière valeur | 12 900 | 12 400 à 13 400 | |
+| Défavorable | Climat des affaires à 88 (point bas 2012-2013), Euribor +1,5 point, prix du gaz x2, chômage +1 point | 14 100 | 13 500 à 14 900 | +10 % |
+| Sévère | Climat des affaires à 78 (2009), Euribor +2,5 points, prix du gaz x3, chômage +2 points | 16 100 | 14 800 à 17 500 | +25 % |
 
 Ces chiffres couvrent les entreprises ayant publié des comptes récents, environ une sur cinq des entreprises entrées en procédure en 2024 (14 000 sur 68 000 au BODACC). Dans le scénario central, le taux reste autour de 1,4 % par an, comme en 2024-2026, contre 1,0 % en 2018-2019. Les intervalles ne reflètent que l'incertitude sur les effets estimés, pas sur les scénarios eux-mêmes. Les taux 2027 du scénario central sont les plus élevés dans la construction (2,5 %), l'hôtellerie-restauration (2,2 %) et le transport (2,1 %) (`results/v3_scenarios_2027_by_sector.csv`). Les multiplicateurs par secteur sont aussi appliqués, en privé, à la liste de surveillance par entreprise.
 

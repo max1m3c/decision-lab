@@ -8,7 +8,7 @@ English | [Français](paper.fr.md) · [Study README](README.md) · [Decision mem
 
 ## Abstract
 
-This paper builds a two-layer model of corporate insolvency risk in France using open data only, in the way banks combine firm scores with macro "satellite" models in stress tests. The first layer is a firm-level probability of default. I link 6.6 million sets of annual accounts (2016-2025) to 410,000 insolvency openings published in the BODACC (2018-2026) and score about one million companies on fixed dates. A gradient boosting classifier trained on 2018 and 2023 reaches an out-of-time AUC of 0.84 (2024) and 0.83 (2025); the riskiest decile captures half of subsequent insolvencies. The time elapsed since a company's latest published accounts is the single most informative variable: firms whose accounts are more than 18 months old fail at about three times the rate of regular filers (2.9% against 0.8% to 1.0%). The second layer is a Poisson regression of monthly insolvencies in 13 sectors on lagged public macro-financial series. Estimated up to December 2023, it reproduces the 2024 and 2025 totals within 2%, against errors of about -25% without macro variables and -10% for a persistence benchmark, but it overestimates 2026 by 11%. A 10-point fall in the INSEE business climate raises insolvencies by about 15%; one point of 3-month Euribor by about 4% (12% in real estate). In a severe 2027 scenario calibrated on 2009, insolvencies would be 24% above the baseline.
+This paper builds a two-layer model of corporate insolvency risk in France using open data only, in the way banks combine firm scores with macro "satellite" models in stress tests. The first layer is a firm-level probability of default. I link 6.6 million sets of annual accounts (2016-2025) to 410,000 insolvency openings published in the BODACC (2018-2026) and score about one million companies on fixed dates. A gradient boosting classifier trained on 2018 and 2023 reaches an out-of-time AUC of 0.84 (2024) and 0.83 (2025); the riskiest decile captures half of subsequent insolvencies. The time elapsed since a company's latest published accounts is the single most informative variable: firms whose accounts are more than 18 months old fail at about three times the rate of regular filers (2.9% against 0.8% to 1.0%). The second layer is a Poisson regression of monthly insolvencies in 13 sectors on lagged public macro-financial series. Estimated up to December 2023, it reproduces the 2024 and 2025 totals within 2%, against errors of about -25% without macro variables and -10% for a persistence benchmark, but it overestimates 2026 by 11%. A 10-point fall in the INSEE business climate raises insolvencies by about 15%; one point of 3-month Euribor by about 4% (12% in real estate). In a severe 2027 scenario calibrated on 2009, insolvencies would be 25% above the baseline.
 
 **Keywords:** corporate default, insolvency, credit scoring, gradient boosting, Poisson regression, stress testing, macro-financial linkages, France.
 **JEL codes:** G33, G21, C25, C53, E44.
@@ -346,11 +346,11 @@ To reflect the uncertainty on the estimated effects, 300 coefficient vectors are
 
 | Scenario | Insolvencies in 2027 | 90% interval | vs baseline |
 |---|---|---|---|
-| Baseline | 12,765 | 12,317 to 13,217 | |
-| Adverse | 13,978 | 13,310 to 14,737 | +9.5% |
-| Severe | 15,861 | 14,593 to 17,292 | +24.3% |
+| Baseline | 12,894 | 12,429 to 13,374 | |
+| Adverse | 14,134 | 13,513 to 14,890 | +9.6% |
+| Severe | 16,054 | 14,805 to 17,526 | +24.5% |
 
-In the baseline, the annual rate stays around 1.4%, as in 2024-2026, against 1.0% in 2018-2019. Baseline rates are highest in construction (2.5%), hotels and restaurants (2.2%) and transport (2.1%). Multipliers in the severe scenario range from 1.24 (construction) to 1.25 (manufacturing), 1.26 (hotels-restaurants) and 1.28 (real estate).
+In the baseline, the annual rate stays around 1.4%, as in 2024-2026, against 1.0% in 2018-2019. Baseline rates are highest in construction (2.5%), hotels and restaurants (2.2%) and transport (2.1%). Multipliers in the severe scenario range from 1.24 (construction) to 1.25 (manufacturing), 1.27 (hotels-restaurants) and 1.28 (real estate).
 
 ### 6.4 From sector scenarios to firm-level probabilities
 

@@ -8,7 +8,7 @@ Using only public data, I linked 6.6 million sets of annual accounts filed by Fr
 
 1. **Which companies.** A company-level model ranks firms well on years it never saw (AUC 0.84): the riskiest 10% concentrate half of the insolvencies that follow. Companies that stop filing accounts fail about three times as often.
 2. **How many, and why.** A sector-month model links insolvencies to business climate, interest rates, energy prices and unemployment. It accounts for most of the rise since 2022 and, tested on 2024 to 2026, comes within 2% of the observed total in 2024 and 2025 and 11% too high in 2026, against about 25% too low without macro variables.
-3. **What if.** In a severe but plausible 2027 scenario (demand as weak as in 2009, rates back up, gas prices tripled), insolvencies would be about 24% above the baseline; real estate, hotels and restaurants, and manufacturing are the most sensitive.
+3. **What if.** In a severe but plausible 2027 scenario (demand as weak as in 2009, rates back up, gas prices tripled), insolvencies would be about 25% above the baseline; real estate, hotels and restaurants, and manufacturing are the most sensitive.
 
 ## Why this question
 
@@ -124,9 +124,9 @@ Two sectors react more than the others, as expected: real estate to interest rat
 
 | Scenario | Assumptions | Insolvencies in 2027 | 90% interval | vs baseline |
 |---|---|---|---|---|
-| Baseline | Every series stays at its latest value | 12,800 | 12,300 to 13,200 | |
-| Adverse | Business climate 88 (2012-2013 low), Euribor +1.5 points, gas price x2, unemployment +1 point | 14,000 | 13,300 to 14,700 | +10% |
-| Severe | Business climate 78 (2009), Euribor +2.5 points, gas price x3, unemployment +2 points | 15,900 | 14,600 to 17,300 | +24% |
+| Baseline | Every series stays at its latest value | 12,900 | 12,400 to 13,400 | |
+| Adverse | Business climate 88 (2012-2013 low), Euribor +1.5 points, gas price x2, unemployment +1 point | 14,100 | 13,500 to 14,900 | +10% |
+| Severe | Business climate 78 (2009), Euribor +2.5 points, gas price x3, unemployment +2 points | 16,100 | 14,800 to 17,500 | +25% |
 
 These counts cover companies with recent published accounts, about one in five of the companies that entered proceedings in 2024 (14,000 of 68,000 in the BODACC). In the baseline, the rate stays around 1.4% a year, as in 2024-2026, against 1.0% in 2018-2019. The intervals reflect only the uncertainty on the estimated effects, not on the scenarios themselves. The baseline rates for 2027 are highest in construction (2.5%), hotels and restaurants (2.2%) and transport (2.1%) (`results/v3_scenarios_2027_by_sector.csv`). The sector multipliers are also applied, privately, to the company-level watch list.
 

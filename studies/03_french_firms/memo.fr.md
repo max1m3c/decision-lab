@@ -7,7 +7,7 @@
 
 1. Placer sous surveillance le dixième le plus risqué des entreprises clientes selon le modèle : il concentre la moitié des défaillances à venir. Y ajouter tout client dont les derniers comptes ont plus de 18 mois, quel que soit son score.
 2. Prévoir pour 2027 à peu près autant de défaillances qu'en 2026, pas un retour au niveau d'avant le COVID : le taux est environ 40 % au-dessus de 2018-2019 et le scénario central du modèle le maintient à ce niveau.
-3. Constituer des provisions ou du capital pour un cas défavorable environ 10 % au-dessus du scénario central, et vérifier que la banque pourrait absorber un cas sévère environ 24 % au-dessus. L'immobilier, l'hôtellerie-restauration et l'industrie sont les plus exposés à un tel choc.
+3. Constituer des provisions ou du capital pour un cas défavorable environ 10 % au-dessus du scénario central, et vérifier que la banque pourrait absorber un cas sévère environ 25 % au-dessus. L'immobilier, l'hôtellerie-restauration et l'industrie sont les plus exposés à un tel choc.
 
 ## Contexte
 
@@ -21,9 +21,9 @@ Les procédures collectives sont publiées au BODACC et les comptes des entrepri
 | Idem, 2024 et 2025 | 1,4 % | observé |
 | Part des défaillances 2024 dans les 10 % d'entreprises les plus risquées | 50 % | modèle entreprise, année de test |
 | Taux de défaillance quand les derniers comptes ont plus de 18 mois | 2,9 %, contre 0,8 % à 1,0 % | observé, 2024 |
-| Défaillances en 2027, scénario central (taux d'environ 1,4 %) | 12 800 (12 300 à 13 200) | modèle secteur |
-| Scénario défavorable (climat des affaires 88, Euribor +1,5 point, gaz x2, chômage +1 point) | 14 000, +10 % | modèle secteur |
-| Scénario sévère (climat des affaires 78 comme en 2009, Euribor +2,5 points, gaz x3, chômage +2 points) | 15 900, +24 % | modèle secteur |
+| Défaillances en 2027, scénario central (taux d'environ 1,4 %) | 12 900 (12 400 à 13 400) | modèle secteur |
+| Scénario défavorable (climat des affaires 88, Euribor +1,5 point, gaz x2, chômage +1 point) | 14 100, +10 % | modèle secteur |
+| Scénario sévère (climat des affaires 78 comme en 2009, Euribor +2,5 points, gaz x3, chômage +2 points) | 16 100, +25 % | modèle secteur |
 
 Ces chiffres couvrent les entreprises ayant publié des comptes récents, environ une sur cinq des entreprises entrées en procédure (14 000 sur 68 000 en 2024).
 
