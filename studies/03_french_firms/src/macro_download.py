@@ -59,7 +59,7 @@ def get(url: str) -> bytes:
         with urlopen(req, timeout=120, context=ctx) as r:
             return r.read()
     except Exception:
-        out = subprocess.run(["curl", "-sSL", "--retry", "2", "--max-time", "180", "-A", "Mozilla/5.0", url],
+        out = subprocess.run(["curl", "-sSL", "--http1.1", "--retry", "2", "--max-time", "180", "-A", "Mozilla/5.0", url],
                              capture_output=True, check=True)
         return out.stdout
 
