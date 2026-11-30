@@ -12,7 +12,19 @@ Un terme technique vous échappe ? Ils sont tous expliqués dans le [glossaire](
 |---|---|---|---|
 | 02 | Crédits immobiliers américains accordés en 2024 : combien vont faire défaut, et combien en cas de récession sévère ? | 1,7 % en deux ans dans le scénario central, au moins 8,3 % si les prix immobiliers baissent de 30 % | [Note](studies/02_credit_risk/memo.fr.md) |
 | 01 | La Bourse a-t-elle réévalué des secteurs entiers à la sortie de ChatGPT ? | Non. Les prix des secteurs n'ont pas bougé plus que le hasard ; l'effet s'est joué entreprise par entreprise | [Note](studies/01_genai_repricing/memo.fr.md) |
-| 03 | Quelles entreprises françaises risquent la défaillance ? | En préparation, à partir des comptes annuels et des annonces de procédures collectives en open data | |
+| 03 | Quelles entreprises françaises risquent le plus la défaillance ? | Les 10 % les plus risquées concentrent 54 % des défaillances ; risque le plus fort dans l'hôtellerie-restauration, la construction, l'industrie, le transport | [Note](studies/03_french_firms/memo.fr.md) |
+
+## Étude 03 : le risque de défaillance des entreprises françaises
+
+**Contexte.** Les défaillances d'entreprises ont fortement baissé pendant le Covid, puis sont remontées au-dessus de leur niveau d'avant. Une banque qui prête aux PME veut savoir quels clients risquent le plus de faire défaut.
+
+**Ce que j'ai fait.** J'ai relié 6,6 millions de comptes d'entreprises (open data du ministère de l'Économie) à 410 000 jugements d'ouverture de procédures collectives publiés au BODACC, entraîné un modèle sur les comptes 2017 et 2022 en évitant les années Covid, et je l'ai testé sur les comptes 2023 et 2024.
+
+![Part des entreprises entrées en procédure collective après leurs comptes, selon l'année de clôture](studies/03_french_firms/results/default_rate_by_cohort.png)
+
+**Ce que j'ai trouvé.** Le modèle classe bien les entreprises (AUC de 0,84 sur les comptes 2024) : les 10 % les plus risquées concentrent 54 % des défaillances qui ont suivi. Une liquidité faible, des pertes et des fonds propres minces sont les signaux d'alerte les plus forts. Ici, le gradient boosting fait mieux que la régression, l'inverse de l'étude 02. Pour les comptes clos en 2025, le risque projeté est le plus élevé dans l'hôtellerie-restauration, la construction, l'industrie et le transport.
+
+[Note de décision](studies/03_french_firms/memo.fr.md) · [Étude complète](studies/03_french_firms/README.fr.md)
 
 ## Étude 02 : le risque de défaut des crédits immobiliers
 
@@ -62,7 +74,8 @@ decision-lab/
 ├── templates/                   modèles de note et de fiche du modèle
 └── studies/
     ├── 01_genai_repricing/      note, README, code (src/), résultats (results/)
-    └── 02_credit_risk/          note, fiche du modèle, README, code, résultats
+    ├── 02_credit_risk/          note, fiche du modèle, README, code, résultats
+    └── 03_french_firms/         note, README, code, résultats
 ```
 
 Commencez par une note (une page), puis le README de l'étude pour la méthode, puis le code.
@@ -72,7 +85,8 @@ Commencez par une note (une page), puis le README de l'étude pour la méthode, 
 | Domaine | Où le voir |
 |---|---|
 | Économétrie et inférence causale | Étude d'événement, modèles à facteurs, tests placebo, contrôle des tests multiples (étude 01) |
-| Modélisation du risque de crédit | Modèle de défaut, validation sur des années ultérieures, recalage, modèle challenger, stress test (étude 02) |
+| Modélisation du risque de crédit | Modèles de défaut des crédits immobiliers et des entreprises, validation sur des années ultérieures, recalage, modèles challengers, stress test (études 02 et 03) |
+| Ingénierie de données ouvertes | 6,6 millions de comptes d'entreprises reliés à 1,45 million d'annonces officielles extraites d'archives brutes (étude 03) |
 | Transformer une question floue en décision | Les notes : recommandation d'abord, niveau de confiance, ce qui me ferait changer d'avis |
 | Gouvernance des modèles | Fiche du modèle, journal de l'IA, limites écrites dans chaque étude |
 | Code reproductible | Chaînes Python lancées avec `uv`, testées sur des données simulées dont on connaît la réponse |

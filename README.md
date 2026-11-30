@@ -12,7 +12,19 @@ New to the vocabulary? Every technical term is explained in the [glossary](GLOSS
 |---|---|---|---|
 | 02 | US mortgages made in 2024: how many will default, and how many in a severe recession? | 1.7% within two years in the central case, at least 8.3% if house prices fall 30% | [Memo](studies/02_credit_risk/memo.md) |
 | 01 | Did the stock market reprice whole industries when ChatGPT came out? | No. Industry prices did not move more than chance would produce; the effect showed up company by company | [Memo](studies/01_genai_repricing/memo.md) |
-| 03 | Which French companies are at risk of insolvency? | In preparation, with company accounts and insolvency notices published as open data | |
+| 03 | Which French companies are most at risk of insolvency? | The riskiest 10% concentrate 54% of insolvencies; highest risk in hotels and restaurants, construction, manufacturing, transport | [Memo](studies/03_french_firms/memo.md) |
+
+## Study 03: insolvency risk of French companies
+
+**Context.** Insolvencies in France fell sharply during COVID, then rose above their pre-COVID level. A bank lending to small and mid-sized companies wants to know which clients are most likely to fail next.
+
+**What I did.** I linked 6.6 million sets of company accounts (open data from the Ministry of the Economy) to 410,000 insolvency judgments published in the official bulletin (BODACC), trained a model on 2017 and 2022 accounts, avoiding the COVID years, and tested it on 2023 and 2024 accounts.
+
+![Share of companies entering insolvency proceedings after their accounts, by closing year](studies/03_french_firms/results/default_rate_by_cohort.png)
+
+**What I found.** The model ranks companies well (AUC 0.84 on 2024 accounts): the riskiest 10% concentrate 54% of the insolvencies that followed. Low liquidity, losses and thin equity are the strongest warning signs. Here gradient boosting beats the scorecard regression, the opposite of study 02. For accounts closed in 2025, projected risk is highest in hotels and restaurants, construction, manufacturing and transport.
+
+[Decision memo](studies/03_french_firms/memo.md) · [Full study](studies/03_french_firms/README.md)
 
 ## Study 02: mortgage default risk
 
@@ -62,7 +74,8 @@ decision-lab/
 ├── templates/                   memo and model card templates
 └── studies/
     ├── 01_genai_repricing/      memo, README, code (src/), results (results/)
-    └── 02_credit_risk/          memo, model card, README, code, results
+    ├── 02_credit_risk/          memo, model card, README, code, results
+    └── 03_french_firms/         memo, README, code, results
 ```
 
 Start with a memo (one page), then the study README for the method, then the code.
@@ -72,7 +85,8 @@ Start with a memo (one page), then the study README for the method, then the cod
 | Area | Where to see it |
 |---|---|
 | Econometrics and causal inference | Event study, factor models, placebo tests, multiple-testing control (study 01) |
-| Credit risk modelling | Default model, validation on later years, recalibration, challenger model, stress test (study 02) |
+| Credit risk modelling | Mortgage and company default models, validation on later years, recalibration, challenger models, stress test (studies 02 and 03) |
+| Data engineering on open data | 6.6 million company accounts linked to 1.45 million official notices parsed from raw archives (study 03) |
 | Turning a vague question into a decision | The memos: recommendation first, confidence level, what would change my mind |
 | Model governance | Model card, AI log, limits stated in every study |
 | Reproducible code | Python pipelines run with `uv`, tested on simulated data with a known answer |
@@ -91,4 +105,5 @@ uv run python studies/02_credit_risk/src/model.py
 uv run python studies/02_credit_risk/src/challenger.py
 uv run python studies/02_credit_risk/src/project.py
 uv run python studies/02_credit_risk/src/context_charts.py
+# Study 03: open data only, see its README for the full sequence
 ```

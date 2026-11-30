@@ -1,0 +1,7 @@
+model,sample,accounts,defaults,observed_rate,mean_predicted,pred_to_obs,auc,gini,defaults_in_top10pct,defaults_in_top20pct
+Logit scorecard,train 2017+2022,1393007,9833,0.0071,0.0070,0.9958,0.8223,0.6446,,
+Gradient boosting,train 2017+2022,1393007,9833,0.0071,0.0070,0.9985,0.8941,0.7883,,
+Logit scorecard,test 2023,701425,5561,0.0079,0.0064,0.8073,0.8228,0.6456,0.4915,0.6873
+Gradient boosting,test 2023,701425,5561,0.0079,0.0063,0.8007,0.8484,0.6968,0.5441,0.7299
+Logit scorecard,recent 2024,659542,5410,0.0082,0.0062,0.7531,0.8161,0.6322,0.4830,0.6750
+Gradient boosting,recent 2024,659542,5410,0.0082,0.0062,0.7540,0.8414,0.6828,0.5379,0.7181
