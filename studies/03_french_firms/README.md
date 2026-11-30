@@ -4,7 +4,11 @@ English | [Français](README.fr.md) · [One-page memo](memo.md) · [Glossary](..
 
 ## In short
 
-Using only public data, I linked 6.6 million sets of annual accounts filed by French companies between 2016 and 2025 to the 410,000 insolvency proceedings published in the official bulletin (BODACC) since 2018. A model trained on 2017 and 2022 accounts and tested on 2023 and 2024 accounts ranks companies well: the riskiest 10% of companies concentrate 54% of the insolvencies that followed. For accounts closed in 2025, it projects an insolvency rate of 0.72% within 6 to 18 months, highest in hotels and restaurants, construction, manufacturing and transport.
+Using only public data, I linked 6.6 million sets of annual accounts filed by French companies between 2016 and 2025 to the 410,000 insolvency proceedings published in the official bulletin (BODACC) since 2018, then to seven public macro-financial series. The study has three layers:
+
+1. **Which companies.** A company-level model ranks firms well on years it never saw (AUC 0.84): the riskiest 10% concentrate half of the insolvencies that follow. Companies that stop filing accounts fail about three times as often.
+2. **How many, and why.** A sector-month model links insolvencies to business climate, interest rates, energy prices and unemployment. It accounts for most of the rise since 2022 and, tested on 2024 to 2026, comes within 2% of the observed total in 2024 and 2025 and 11% too high in 2026, against about 25% too low without macro variables.
+3. **What if.** In a severe but plausible 2027 scenario (demand as weak as in 2009, rates back up, gas prices tripled), insolvencies would be about 27% above the baseline; real estate, hotels and restaurants, and manufacturing are the most sensitive.
 
 ## Why this question
 
@@ -17,6 +21,7 @@ Banks that lend to small and mid-sized companies, and consulting firms that advi
 | Financial ratios from annual accounts (French Ministry of the Economy, from INPI filings) | Debt, liquidity, margins, payment days, per company and closing date | 6.6 million accounts, 1.6 million companies |
 | BODACC insolvency notices (DILA bulk archive) | Which company entered proceedings, and when | 1.45 million notices, 410,000 opening judgments |
 | SIRENE register (INSEE) | Sector, creation date, legal form | 1.6 million companies |
+| Macro series (INSEE, OECD and IMF via FRED) | Business climate, Euribor, gas price, unemployment, 10-year yields, VIX | Monthly, 2016-2026 |
 
 The BODACC counts match official figures: the French Treasury reports about 50,000 business failures in 2019 and 31,000 in 2020, against 49,494 and 31,208 opening judgments in the files used here.
 
@@ -82,8 +87,52 @@ The sector insolvency trend (openings in the sector over the previous six months
 
 Projection from 1 January 2026, recalibrated on 2025 outcomes: 949,000 companies, average risk 1.5% over 2026, about 14,000 expected insolvencies; the riskiest 10% carry 51% of them. Among the 10,107 companies with sales of EUR 50 million or more, 0.5% had entered proceedings by late November 2026; among the 200 the model ranked riskiest, 6% had, about twelve times more. The list of named companies is kept off this repository.
 
+## Version 3: macro drivers and 2027 scenarios
+
+The company-level model ranks firms, but it learns on two dates, so it cannot tell how the overall level of risk moves with the economy. Bank stress tests solve this with a separate "satellite" model that links default rates to macro variables; Jacobson, Lindé and Roszbach (2013) show why both layers are needed. I built one on monthly data.
+
+**Unit and data.** 13 sectors by 106 months (January 2018 to October 2026): the number of companies that entered insolvency proceedings, divided by the number of companies at risk. Both count only companies with published accounts closed 6 to 54 months earlier, the same population as the company score; this keeps the population comparable over time, since a company that failed in 2018 had less time to appear in an accounts file that starts in 2016. The macro series are public and monthly: INSEE business climate, 3-month Euribor, EU natural gas price, French unemployment, plus three candidates that were tested and not kept (France-Germany 10-year spread, VIX market stress, changes instead of levels). `src/macro_download.py` fetches them from FRED and INSEE.
+
+**Model.** A Poisson regression with sector and calendar-month effects (courts slow down in August) and drivers lagged three to six months, so that only information available at the time is used. From March 2020 to December 2021 the State support measures broke the usual link between the economy and failures, so this period gets its own level and the macro drivers are switched off during it. Standard errors are clustered by month, because all sectors share the same macro values in a given month.
+
+**Tested on years it never saw.** Estimated on July 2018 to December 2023, tested on January 2024 to October 2026:
+
+| Model | Error on total, 2024 | 2025 | 2026 (Jan-Oct) |
+|---|---|---|---|
+| Sector, season and support period only | -25% | -24% | -26% |
+| Same rate as the last 12 months | -11% | -9% | -12% |
+| With macro drivers (kept) | -2% | +2% | +11% |
+
+![Insolvencies over 12 months: observed, model and 2027 scenarios](results/v3_insolvencies_and_scenarios.png)
+
+Without macro variables the model expects insolvencies to stay at their late-2022 level. With them, it follows the rise and the 2024-2025 plateau. In 2026 it expects a further rise that did not happen: unemployment went up and gas prices jumped in March 2026, but insolvencies eased. Sector by sector, simply repeating each sector's last 12 months is a little more accurate (12% to 14% average error against 15% to 18%): the macro model is better at the total than at the split between sectors.
+
+I tried six combinations of drivers; all are in `results/v3_specifications.csv`. Three had at least one driver with the wrong sign or no clear effect (for example, more market stress going with fewer insolvencies), and one overshot 2025 by 32%. The kept version has the right sign and a clear effect for every driver and the smallest errors on 2024 and 2025. Picking among six versions on the test years makes the test a little optimistic.
+
+![Effect of an adverse move in each driver](results/v3_macro_effects.png)
+
+| Adverse move, other drivers unchanged | Change in insolvencies | 90% interval |
+|---|---|---|
+| Business climate 10 points lower (one standard deviation) | +15% | +9% to +23% |
+| Unemployment up 1 point over a year | +7% | +1% to +12% |
+| 3-month Euribor 1 point higher (12-month average) | +4% | +2% to +5% |
+| Gas price 50% higher (12-month average) | +2% | +1% to +3% |
+
+Two sectors react more than the others, as expected: real estate to interest rates (about +12% per point), hotels and restaurants to energy prices (about +5% for gas 50% higher).
+
+**2027 scenarios.** Each series moves from its October 2026 value to its scenario value between November 2026 and April 2027, then stays there.
+
+| Scenario | Assumptions | Insolvencies in 2027 | 90% interval | vs baseline |
+|---|---|---|---|---|
+| Baseline | Every series stays at its latest value | 12,500 | 12,200 to 12,900 | |
+| Adverse | Business climate 88 (2012-2013 low), Euribor +1.5 points, gas price x2, unemployment +1 point | 14,000 | 13,300 to 14,800 | +12% |
+| Severe | Business climate 78 (2009), Euribor +2.5 points, gas price x3, unemployment +2 points | 15,900 | 14,600 to 17,400 | +27% |
+
+These counts cover companies with recent published accounts, about one in five of the companies that entered proceedings in 2024 (14,000 of 68,000 in the BODACC). In the baseline, the rate stays around 1.4% a year, as in 2024-2026, against 1.0% in 2018-2019. The intervals reflect only the uncertainty on the estimated effects, not on the scenarios themselves. The baseline rates for 2027 are highest in construction (2.4%), hotels and restaurants (2.1%) and transport (2.0%) (`results/v3_scenarios_2027_by_sector.csv`). The sector multipliers are also applied, privately, to the company-level watch list.
+
 ## Limits
 
+- The macro model rests on one rate cycle and one energy shock, with COVID in the middle. Its effects are estimates of how things went in 2018-2026, not laws, and a different kind of shock (a banking crisis, for example) could play out differently.
 - The open accounts file does not record when accounts were filed. At past scoring dates, accounts filed late already appear, so the filing-delay signal is measured with some error.
 - Only about one company in three entering insolvency proceedings has ever published accounts in the open data. Many failing companies are very small, file under confidentiality, or stop filing before they fail. The model covers companies that publish accounts, and its rates are not national insolvency rates.
 - Two daily BODACC files from 2024 are in a format that could not be read (2 of about 255 publication days).
@@ -94,6 +143,9 @@ Projection from 1 January 2026, recalibrated on 2025 outcomes: 949,000 companies
 ## Research and sources behind the choices
 
 - Jacobson, Lindé and Roszbach (2013, *Journal of the European Economic Association*): firm-level data rank companies, macroeconomic factors set the level of risk.
+- Duffie, Saita and Wang (2007, *Journal of Financial Economics*) and Duffie, Eckner, Horel and Saita (2009, *Journal of Finance*): default rates depend on firm data and on common factors such as interest rates; defaults cluster in time more than firm data alone explain.
+- Carling, Jacobson, Lindé and Roszbach (2007, *Journal of Banking & Finance*) and Bonfim (2009, *Journal of Banking & Finance*): the business cycle and interest rates add to firm ratios in explaining bank loan defaults.
+- Banque de France (2023) on the energy price shock and the rise in lending rates to small firms after 2022, which motivated the energy and rate drivers.
 - Altman (1968) and Ohlson (1980) established the use of financial ratios (leverage, liquidity, profitability) to predict corporate failure; the ratios used here belong to the same families.
 - The French government's "Signaux faibles" project computes the financial ratios used here from INPI filings, to detect companies in difficulty.
 - French Treasury and Banque de France analyses of failures during and after COVID motivate leaving 2018-2021 accounts out of training.
@@ -109,6 +161,7 @@ Projection from 1 January 2026, recalibrated on 2025 outcomes: 949,000 companies
 | `src/build.py` | One row per company and accounts, with the default indicator |
 | `src/model.py` | Models, tests, recalibration, projection, charts |
 | `src/build_scoring.py`, `src/model_scoring.py` | Version 2: scoring dates, filing signals, sector trend |
+| `src/macro_download.py`, `src/sector_month.py` | Version 3: macro series, sector-month model, 2027 scenarios |
 | `src/private_watchlist.py` | Private list of named companies, kept on the local computer |
 | `results/` | Aggregated tables and charts only |
 
@@ -124,4 +177,6 @@ uv run python studies/03_french_firms/src/build.py
 uv run python studies/03_french_firms/src/model.py
 uv run python studies/03_french_firms/src/build_scoring.py
 uv run python studies/03_french_firms/src/model_scoring.py
+uv run python studies/03_french_firms/src/macro_download.py
+uv run python studies/03_french_firms/src/sector_month.py
 ```

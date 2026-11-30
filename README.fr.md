@@ -12,21 +12,19 @@ Un terme technique vous échappe ? Ils sont tous expliqués dans le [glossaire](
 |---|---|---|---|
 | 02 | Crédits immobiliers américains accordés en 2024 : combien vont faire défaut, et combien en cas de récession sévère ? | 1,7 % en deux ans dans le scénario central, au moins 8,3 % si les prix immobiliers baissent de 30 % | [Note](studies/02_credit_risk/memo.fr.md) |
 | 01 | La Bourse a-t-elle réévalué des secteurs entiers à la sortie de ChatGPT ? | Non. Les prix des secteurs n'ont pas bougé plus que le hasard ; l'effet s'est joué entreprise par entreprise | [Note](studies/01_genai_repricing/memo.fr.md) |
-| 03 | Quelles entreprises françaises risquent le plus la défaillance ? | Les 10 % les plus risquées concentrent 54 % des défaillances ; risque le plus fort dans l'hôtellerie-restauration, la construction, l'industrie, le transport | [Note](studies/03_french_firms/memo.fr.md) |
+| 03 | Quelles entreprises françaises risquent le plus la défaillance, et jusqu'où 2027 pourrait-il se dégrader ? | Les 10 % les plus risquées concentrent la moitié des défaillances ; un scénario 2027 sévère en ajoute 27 %, surtout dans l'immobilier, l'hôtellerie-restauration, l'industrie | [Note](studies/03_french_firms/memo.fr.md) |
 
 ## Étude 03 : le risque de défaillance des entreprises françaises
 
 **Contexte.** Les défaillances d'entreprises ont fortement baissé pendant le Covid, puis sont remontées au-dessus de leur niveau d'avant. Une banque qui prête aux PME veut savoir quels clients risquent le plus de faire défaut.
 
-**Ce que j'ai fait.** J'ai relié 6,6 millions de comptes d'entreprises (open data du ministère de l'Économie) à 410 000 jugements d'ouverture de procédures collectives publiés au BODACC, entraîné un modèle sur les comptes 2017 et 2022 en évitant les années Covid, et je l'ai testé sur les comptes 2023 et 2024.
+**Ce que j'ai fait.** J'ai relié 6,6 millions de comptes d'entreprises (open data du ministère de l'Économie) à 410 000 jugements d'ouverture publiés au BODACC et à des séries macro publiques (climat des affaires INSEE, Euribor, prix du gaz, chômage). Comme dans les stress tests bancaires, le travail a deux niveaux : un score par entreprise qui classe les sociétés, et un modèle par secteur qui relie le niveau général des défaillances à l'économie et traduit des scénarios 2027 en multiplicateurs par secteur.
 
-![Part des entreprises entrées en procédure collective après leurs comptes, selon l'année de clôture](studies/03_french_firms/results/default_rate_by_cohort.png)
+![Défaillances sur 12 mois : observé, modèle et scénarios 2027](studies/03_french_firms/results/v3_insolvencies_and_scenarios.png)
 
-**Ce que j'ai trouvé.** Le modèle classe bien les entreprises (AUC de 0,84 sur les comptes 2024) : les 10 % les plus risquées concentrent 54 % des défaillances qui ont suivi. Une liquidité faible, des pertes et des fonds propres minces sont les signaux d'alerte les plus forts. Ici, le gradient boosting fait mieux que la régression, l'inverse de l'étude 02. Pour les comptes clos en 2025, le risque projeté est le plus élevé dans l'hôtellerie-restauration, la construction, l'industrie et le transport.
+**Ce que j'ai trouvé.** Le score classe bien les entreprises sur des années jamais vues (AUC de 0,84 sur 2024) : les 10 % les plus risquées concentrent la moitié des défaillances qui suivent. Les entreprises dont les derniers comptes ont plus de 18 mois font défaut environ trois fois plus souvent (2,9 % contre 0,8 %). Le modèle par secteur explique l'essentiel de la hausse depuis 2022 : estimé jusqu'en 2023, il tombe à 2 % des totaux observés en 2024 et 2025, là où un modèle sans variables macro est 25 % trop bas. Un climat des affaires plus bas de 10 points augmente les défaillances d'environ 15 %. Dans un scénario 2027 sévère (demande aussi faible qu'en 2009, taux et prix de l'énergie en hausse), les défaillances seraient 27 % au-dessus du scénario central, surtout dans l'immobilier, l'hôtellerie-restauration et l'industrie.
 
-Une deuxième version note toutes les entreprises à date fixe et ajoute un signal public : l'ancienneté de leurs derniers comptes. Les entreprises dont les comptes ont plus de 18 mois font défaut environ trois fois plus souvent (2,9 % contre 0,8 %), et le classement passe d'une AUC de 0,82 à 0,84 sur 2024. Projection 2026 : environ 14 000 défaillances sur 949 000 entreprises.
-
-[Note de décision](studies/03_french_firms/memo.fr.md) · [Étude complète](studies/03_french_firms/README.fr.md)
+[Note de décision](studies/03_french_firms/memo.fr.md) · [Étude complète](studies/03_french_firms/README.fr.md) · [Fiche du modèle (EN)](studies/03_french_firms/model_card.md)
 
 ## Étude 02 : le risque de défaut des crédits immobiliers
 
@@ -87,10 +85,10 @@ Commencez par une note (une page), puis le README de l'étude pour la méthode, 
 | Domaine | Où le voir |
 |---|---|
 | Économétrie et inférence causale | Étude d'événement, modèles à facteurs, tests placebo, contrôle des tests multiples (étude 01) |
-| Modélisation du risque de crédit | Modèles de défaut des crédits immobiliers et des entreprises, validation sur des années ultérieures, recalage, modèles challengers, stress test (études 02 et 03) |
+| Modélisation du risque de crédit | Modèles de défaut des crédits immobiliers et des entreprises, validation sur des années ultérieures, recalage, modèles challengers, stress tests, modèle satellite macro avec scénarios (études 02 et 03) |
 | Ingénierie de données ouvertes | 6,6 millions de comptes d'entreprises reliés à 1,45 million d'annonces officielles extraites d'archives brutes (étude 03) |
 | Transformer une question floue en décision | Les notes : recommandation d'abord, niveau de confiance, ce qui me ferait changer d'avis |
-| Gouvernance des modèles | Fiche du modèle, journal de l'IA, limites écrites dans chaque étude |
+| Gouvernance des modèles | Fiches des modèles, journaux de l'IA, recherche de spécification publiée, limites écrites dans chaque étude |
 | Code reproductible | Chaînes Python lancées avec `uv`, testées sur des données simulées dont on connaît la réponse |
 
 Outils : Python (pandas, statsmodels, scikit-learn), R, SQL, Excel/VBA, Power BI, Git.

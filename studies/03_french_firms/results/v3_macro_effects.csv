@@ -1,0 +1,10 @@
+driver,variable,shock,coef,se_clustered,p_value,effect_%,low_90_%,high_90_%
+"Business climate below its average (INSEE), 10 points",climate_gap,1.0,0.1441,0.0381,0.0002,15.5,8.5,23.0
+"3-month Euribor, 12-month average, 1 point",rate_level,1.0,0.0355,0.0094,0.0002,3.6,2.0,5.2
+"EU gas price, 12-month average (log), +50%",gas_level,0.41,0.0526,0.0148,0.0004,2.2,1.2,3.2
+"Rise in unemployment over 12 months, 1 point",unemp_change,1.0,0.0644,0.0306,0.0356,6.7,1.4,12.2
+extra effect in Manufacturing,gas_level_x_C,,0.0272,0.0144,0.0598,,,
+extra effect in Hotels & restaurants,gas_level_x_I,,0.0737,0.0146,0.0,,,
+extra effect in Construction,rate_level_x_F,,-0.0125,0.0058,0.0324,,,
+extra effect in Real estate,rate_level_x_L,,0.0812,0.0163,0.0,,,
+Support period Mar 2020 - Dec 2021 (level),support_period,,-0.4927,0.0516,0.0,-38.9,,

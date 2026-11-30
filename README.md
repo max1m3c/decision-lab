@@ -12,21 +12,19 @@ New to the vocabulary? Every technical term is explained in the [glossary](GLOSS
 |---|---|---|---|
 | 02 | US mortgages made in 2024: how many will default, and how many in a severe recession? | 1.7% within two years in the central case, at least 8.3% if house prices fall 30% | [Memo](studies/02_credit_risk/memo.md) |
 | 01 | Did the stock market reprice whole industries when ChatGPT came out? | No. Industry prices did not move more than chance would produce; the effect showed up company by company | [Memo](studies/01_genai_repricing/memo.md) |
-| 03 | Which French companies are most at risk of insolvency? | The riskiest 10% concentrate 54% of insolvencies; highest risk in hotels and restaurants, construction, manufacturing, transport | [Memo](studies/03_french_firms/memo.md) |
+| 03 | Which French companies are most at risk of insolvency, and how bad could 2027 get? | The riskiest 10% concentrate half of insolvencies; a severe 2027 scenario adds 27%, most in real estate, hotels and restaurants, manufacturing | [Memo](studies/03_french_firms/memo.md) |
 
 ## Study 03: insolvency risk of French companies
 
 **Context.** Insolvencies in France fell sharply during COVID, then rose above their pre-COVID level. A bank lending to small and mid-sized companies wants to know which clients are most likely to fail next.
 
-**What I did.** I linked 6.6 million sets of company accounts (open data from the Ministry of the Economy) to 410,000 insolvency judgments published in the official bulletin (BODACC), trained a model on 2017 and 2022 accounts, avoiding the COVID years, and tested it on 2023 and 2024 accounts.
+**What I did.** I linked 6.6 million sets of company accounts (open data from the Ministry of the Economy) to 410,000 insolvency judgments published in the official bulletin (BODACC) and to public macro series (INSEE business climate, Euribor, gas prices, unemployment). As in bank stress tests, the work has two layers: a company score that ranks firms, and a sector model that links the overall level of insolvencies to the economy and turns 2027 scenarios into sector multipliers.
 
-![Share of companies entering insolvency proceedings after their accounts, by closing year](studies/03_french_firms/results/default_rate_by_cohort.png)
+![Insolvencies over 12 months: observed, model and 2027 scenarios](studies/03_french_firms/results/v3_insolvencies_and_scenarios.png)
 
-**What I found.** The model ranks companies well (AUC 0.84 on 2024 accounts): the riskiest 10% concentrate 54% of the insolvencies that followed. Low liquidity, losses and thin equity are the strongest warning signs. Here gradient boosting beats the scorecard regression, the opposite of study 02. For accounts closed in 2025, projected risk is highest in hotels and restaurants, construction, manufacturing and transport.
+**What I found.** The company score ranks firms well on years it never saw (AUC 0.84 on 2024): the riskiest 10% concentrate half of the insolvencies that follow. Companies whose latest accounts are more than 18 months old fail about three times as often (2.9% against 0.8%). The sector model accounts for most of the rise since 2022: estimated up to 2023, it comes within 2% of the observed totals for 2024 and 2025, where a model without macro variables is 25% too low. A business climate 10 points lower raises insolvencies by about 15%. In a severe 2027 scenario (demand as weak as in 2009, rates and energy prices back up), insolvencies would be 27% above the baseline, with real estate, hotels and restaurants, and manufacturing hit hardest.
 
-A second version scores every company on a fixed date and adds one public signal: how long ago its latest accounts closed. Companies whose accounts are more than 18 months old fail about three times as often (2.9% against 0.8%), and the ranking improves from an AUC of 0.82 to 0.84 on 2024. Projection for 2026: about 14,000 insolvencies among 949,000 companies.
-
-[Decision memo](studies/03_french_firms/memo.md) · [Full study](studies/03_french_firms/README.md)
+[Decision memo](studies/03_french_firms/memo.md) · [Full study](studies/03_french_firms/README.md) · [Model card](studies/03_french_firms/model_card.md)
 
 ## Study 02: mortgage default risk
 
@@ -87,10 +85,10 @@ Start with a memo (one page), then the study README for the method, then the cod
 | Area | Where to see it |
 |---|---|
 | Econometrics and causal inference | Event study, factor models, placebo tests, multiple-testing control (study 01) |
-| Credit risk modelling | Mortgage and company default models, validation on later years, recalibration, challenger models, stress test (studies 02 and 03) |
+| Credit risk modelling | Mortgage and company default models, validation on later years, recalibration, challenger models, stress tests, macro satellite model with scenarios (studies 02 and 03) |
 | Data engineering on open data | 6.6 million company accounts linked to 1.45 million official notices parsed from raw archives (study 03) |
 | Turning a vague question into a decision | The memos: recommendation first, confidence level, what would change my mind |
-| Model governance | Model card, AI log, limits stated in every study |
+| Model governance | Model cards, AI logs, published specification search, limits stated in every study |
 | Reproducible code | Python pipelines run with `uv`, tested on simulated data with a known answer |
 
 Tools: Python (pandas, statsmodels, scikit-learn), R, SQL, Excel/VBA, Power BI, Git.

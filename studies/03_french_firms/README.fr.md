@@ -4,7 +4,11 @@
 
 ## En bref
 
-Uniquement avec des données publiques, j'ai relié 6,6 millions de comptes annuels déposés par des entreprises françaises entre 2016 et 2025 aux 410 000 procédures collectives publiées au BODACC depuis 2018. Un modèle entraîné sur les comptes 2017 et 2022, puis testé sur les comptes 2023 et 2024, classe bien les entreprises : les 10 % les plus risquées concentrent 54 % des défaillances qui ont suivi. Pour les comptes clos en 2025, il projette un taux de défaillance de 0,72 % entre 6 et 18 mois après la clôture, le plus élevé dans l'hôtellerie-restauration, la construction, l'industrie et le transport.
+À partir de données publiques uniquement, j'ai relié 6,6 millions de comptes annuels déposés par des entreprises françaises entre 2016 et 2025 aux 410 000 procédures collectives publiées au BODACC depuis 2018, puis à sept séries macro-financières publiques. L'étude a trois niveaux :
+
+1. **Quelles entreprises.** Un modèle par entreprise classe bien les sociétés sur des années qu'il n'a jamais vues (AUC 0,84) : les 10 % les plus risquées concentrent la moitié des défaillances qui suivent. Les entreprises qui cessent de déposer leurs comptes font défaut environ trois fois plus souvent.
+2. **Combien, et pourquoi.** Un modèle par secteur et par mois relie les défaillances au climat des affaires, aux taux d'intérêt, aux prix de l'énergie et au chômage. Il explique l'essentiel de la hausse depuis 2022 et, testé sur 2024 à 2026, tombe à 2 % du total observé en 2024 et 2025 et 11 % trop haut en 2026, contre environ 25 % trop bas sans variables macro.
+3. **Et si.** Dans un scénario 2027 sévère mais plausible (demande aussi faible qu'en 2009, taux en hausse, prix du gaz triplé), les défaillances seraient environ 27 % au-dessus du scénario central ; l'immobilier, l'hôtellerie-restauration et l'industrie sont les plus sensibles.
 
 ## Pourquoi cette question
 
@@ -17,6 +21,7 @@ Les banques qui prêtent aux PME et ETI, et les cabinets qui les conseillent, on
 | Ratios financiers issus des comptes annuels (ministère de l'Économie, à partir des dépôts INPI) | Endettement, liquidité, marges, délais de paiement, par entreprise et date de clôture | 6,6 millions de comptes, 1,6 million d'entreprises |
 | Annonces de procédures collectives du BODACC (archives de la DILA) | Quelle entreprise est entrée en procédure, et quand | 1,45 million d'annonces, 410 000 jugements d'ouverture |
 | Répertoire SIRENE (INSEE) | Secteur, date de création, forme juridique | 1,6 million d'entreprises |
+| Séries macro (INSEE ; OCDE et FMI via FRED) | Climat des affaires, Euribor, prix du gaz, chômage, taux à 10 ans, VIX | Mensuelles, 2016-2026 |
 
 Les chiffres du BODACC correspondent aux chiffres officiels : le Trésor compte environ 50 000 défaillances en 2019 et 31 000 en 2020, contre 49 494 et 31 208 jugements d'ouverture dans les fichiers utilisés ici.
 
@@ -82,8 +87,52 @@ La tendance sectorielle (ouvertures de procédures dans le secteur sur les six m
 
 Projection au 1er janvier 2026, recalée sur les résultats 2025 : 949 000 entreprises, risque moyen de 1,5 % sur 2026, environ 14 000 défaillances attendues ; les 10 % les plus risquées en portent 51 %. Parmi les 10 107 entreprises au chiffre d'affaires d'au moins 50 millions d'euros, 0,5 % étaient entrées en procédure fin novembre 2026 ; parmi les 200 que le modèle classait les plus risquées, 6 %, soit environ douze fois plus. La liste nominative ne figure pas dans ce dépôt.
 
+## Version 3 : facteurs macroéconomiques et scénarios 2027
+
+Le modèle par entreprise classe les sociétés, mais il apprend sur deux dates : il ne peut pas savoir comment le niveau général du risque suit l'économie. Les stress tests bancaires règlent ce problème avec un modèle « satellite » séparé qui relie les taux de défaut aux variables macroéconomiques ; Jacobson, Lindé et Roszbach (2013) montrent pourquoi les deux niveaux sont nécessaires. J'en ai construit un sur données mensuelles.
+
+**Unité et données.** 13 secteurs sur 106 mois (janvier 2018 à octobre 2026) : le nombre d'entreprises entrées en procédure collective, rapporté au nombre d'entreprises exposées. Les deux ne comptent que les entreprises ayant publié des comptes clôturés 6 à 54 mois plus tôt, la même population que le modèle par entreprise ; cela garde une population comparable dans le temps, puisqu'une entreprise défaillante en 2018 avait eu moins de temps pour apparaître dans un fichier de comptes qui commence en 2016. Les séries macro sont publiques et mensuelles : climat des affaires INSEE, Euribor 3 mois, prix du gaz naturel dans l'UE, chômage en France, plus trois candidates testées et non retenues (écart de taux à 10 ans France-Allemagne, VIX, variations au lieu de niveaux). `src/macro_download.py` les télécharge depuis FRED et l'INSEE.
+
+**Modèle.** Une régression de Poisson avec effets secteur et mois calendaire (les tribunaux ralentissent en août) et des facteurs décalés de trois à six mois, pour n'utiliser que l'information disponible à la date. De mars 2020 à décembre 2021, les mesures de soutien de l'État ont rompu le lien habituel entre l'économie et les défaillances : cette période a son propre niveau et les facteurs macro y sont neutralisés. Les écarts-types sont groupés par mois, car tous les secteurs partagent les mêmes valeurs macro un mois donné.
+
+**Testé sur des années jamais vues.** Estimé de juillet 2018 à décembre 2023, testé de janvier 2024 à octobre 2026 :
+
+| Modèle | Erreur sur le total, 2024 | 2025 | 2026 (janv.-oct.) |
+|---|---|---|---|
+| Secteur, saison et période de soutien seulement | -25 % | -24 % | -26 % |
+| Même taux que sur les 12 derniers mois | -11 % | -9 % | -12 % |
+| Avec facteurs macro (retenu) | -2 % | +2 % | +11 % |
+
+![Défaillances sur 12 mois : observé, modèle et scénarios 2027](results/v3_insolvencies_and_scenarios.png)
+
+Sans variables macro, le modèle s'attend à ce que les défaillances restent à leur niveau de fin 2022. Avec elles, il suit la hausse puis le plateau de 2024-2025. En 2026, il prévoit une nouvelle hausse qui n'a pas eu lieu : le chômage a monté et le prix du gaz a bondi en mars 2026, mais les défaillances ont reculé. Secteur par secteur, reprendre simplement les 12 derniers mois de chaque secteur est un peu plus précis (12 % à 14 % d'erreur moyenne contre 15 % à 18 %) : le modèle macro est meilleur sur le total que sur la répartition entre secteurs.
+
+J'ai essayé six combinaisons de facteurs, toutes dans `results/v3_specifications.csv`. Trois avaient au moins un facteur de signe faux ou sans effet net (par exemple plus de stress de marché associé à moins de défaillances), et une surestimait 2025 de 32 %. La version retenue a le bon signe et un effet net pour chaque facteur, et les plus petites erreurs sur 2024 et 2025. Choisir parmi six versions sur les années de test rend le test un peu optimiste.
+
+![Effet d'un choc défavorable sur chaque facteur](results/v3_macro_effects.png)
+
+| Choc défavorable, autres facteurs inchangés | Effet sur les défaillances | Intervalle à 90 % |
+|---|---|---|
+| Climat des affaires inférieur de 10 points (un écart-type) | +15 % | +9 % à +23 % |
+| Chômage en hausse d'un point sur un an | +7 % | +1 % à +12 % |
+| Euribor 3 mois plus haut d'un point (moyenne sur 12 mois) | +4 % | +2 % à +5 % |
+| Prix du gaz plus élevé de 50 % (moyenne sur 12 mois) | +2 % | +1 % à +3 % |
+
+Deux secteurs réagissent plus que les autres, comme attendu : l'immobilier aux taux d'intérêt (environ +12 % par point), l'hôtellerie-restauration aux prix de l'énergie (environ +5 % pour un gaz plus cher de 50 %).
+
+**Scénarios 2027.** Chaque série passe de sa valeur d'octobre 2026 à sa valeur de scénario entre novembre 2026 et avril 2027, puis y reste.
+
+| Scénario | Hypothèses | Défaillances en 2027 | Intervalle à 90 % | vs central |
+|---|---|---|---|---|
+| Central | Chaque série reste à sa dernière valeur | 12 500 | 12 200 à 12 900 | |
+| Défavorable | Climat des affaires à 88 (point bas 2012-2013), Euribor +1,5 point, prix du gaz x2, chômage +1 point | 14 000 | 13 300 à 14 800 | +12 % |
+| Sévère | Climat des affaires à 78 (2009), Euribor +2,5 points, prix du gaz x3, chômage +2 points | 15 900 | 14 600 à 17 400 | +27 % |
+
+Ces chiffres couvrent les entreprises ayant publié des comptes récents, environ une sur cinq des entreprises entrées en procédure en 2024 (14 000 sur 68 000 au BODACC). Dans le scénario central, le taux reste autour de 1,4 % par an, comme en 2024-2026, contre 1,0 % en 2018-2019. Les intervalles ne reflètent que l'incertitude sur les effets estimés, pas sur les scénarios eux-mêmes. Les taux 2027 du scénario central sont les plus élevés dans la construction (2,4 %), l'hôtellerie-restauration (2,1 %) et le transport (2,0 %) (`results/v3_scenarios_2027_by_sector.csv`). Les multiplicateurs par secteur sont aussi appliqués, en privé, à la liste de surveillance par entreprise.
+
 ## Limites
 
+- Le modèle macro repose sur un seul cycle de taux et un seul choc énergétique, avec le COVID au milieu. Ses effets décrivent ce qui s'est passé en 2018-2026, pas des lois, et un choc d'une autre nature (une crise bancaire par exemple) pourrait se transmettre autrement.
 - Le fichier des comptes ne donne pas la date de dépôt. Aux dates passées, des comptes déposés en retard apparaissent déjà : le signal d'ancienneté des comptes est donc mesuré avec une certaine erreur.
 - Seule environ une entreprise sur trois entrant en procédure collective a déjà publié des comptes en open data. Beaucoup d'entreprises défaillantes sont très petites, déposent leurs comptes en confidentialité, ou cessent de les déposer avant la défaillance. Le modèle couvre les entreprises qui publient leurs comptes, et ses taux ne sont pas des taux de défaillance nationaux.
 - Deux fichiers quotidiens du BODACC de 2024 sont dans un format illisible (2 jours de publication sur environ 255).
@@ -94,6 +143,9 @@ Projection au 1er janvier 2026, recalée sur les résultats 2025 : 949 000 entre
 ## La recherche et les sources derrière les choix
 
 - Jacobson, Lindé et Roszbach (2013, *Journal of the European Economic Association*) : les données d'entreprise classent, les facteurs macroéconomiques fixent le niveau du risque.
+- Duffie, Saita et Wang (2007, *Journal of Financial Economics*) et Duffie, Eckner, Horel et Saita (2009, *Journal of Finance*) : les taux de défaut dépendent des données d'entreprise et de facteurs communs comme les taux d'intérêt ; les défauts se regroupent dans le temps plus que les seules données d'entreprise ne l'expliquent.
+- Carling, Jacobson, Lindé et Roszbach (2007, *Journal of Banking & Finance*) et Bonfim (2009, *Journal of Banking & Finance*) : le cycle économique et les taux d'intérêt s'ajoutent aux ratios financiers pour expliquer les défauts sur crédits bancaires.
+- Banque de France (2023) sur le choc des prix de l'énergie et la hausse des taux des crédits aux PME après 2022, à l'origine des facteurs énergie et taux.
 - Altman (1968) et Ohlson (1980) ont fondé l'usage des ratios financiers (endettement, liquidité, rentabilité) pour prédire la défaillance des entreprises ; les ratios utilisés ici appartiennent aux mêmes familles.
 - Le projet public « Signaux faibles » calcule les ratios financiers utilisés ici à partir des dépôts INPI, pour détecter les entreprises en difficulté.
 - Les analyses du Trésor et de la Banque de France sur les défaillances pendant et après le Covid justifient l'exclusion des comptes 2018-2021 de l'apprentissage.

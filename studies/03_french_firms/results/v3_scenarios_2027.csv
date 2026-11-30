@@ -1,0 +1,4 @@
+scenario,insolvencies_2027,low_90,high_90,vs_baseline_%
+Baseline,12545,12182,12912,0.0
+Adverse,14021,13339,14781,11.8
+Severe,15910,14630,17364,26.8

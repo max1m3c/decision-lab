@@ -1,0 +1,7 @@
+specification,error_2024_%,error_2025_%,error_2026_%,wrong_sign_or_p>0.10_full_sample
+"A. rates (change), spread, energy (change), market stress, demand",-8.2,-16.0,-20.9,"gas_change, market_stress"
+"B. rates (level), spread, energy (change), market stress, demand",21.6,32.3,9.1,"climate_gap, sovereign_spread, gas_change, market_stress"
+"C. demand, rates (level)",10.9,22.6,11.1,none
+"D. demand, rates (level), spread",11.0,24.1,12.5,sovereign_spread
+"E. demand, rates (level), energy (level)",5.7,14.6,4.8,none
+"F. demand, rates (level), energy (level), unemployment (chosen)",-1.9,1.9,10.7,none

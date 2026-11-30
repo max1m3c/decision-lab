@@ -8,6 +8,8 @@ Plain-language definitions of the terms used in this repository, in alphabetical
 
 **AUC (area under the curve).** A score between 0.5 and 1 that measures how well a model ranks people from safest to riskiest. Pick one borrower who defaulted and one who did not: the AUC is the probability that the model gave the higher risk to the one who defaulted. 0.5 is a coin toss; 0.8 is good for credit risk.
 
+**BODACC.** The French official bulletin of civil and commercial notices. Every opening of insolvency proceedings against a company is published there, which makes it a free, complete record of business failures.
+
 **Calibration.** Whether predicted probabilities match what actually happens. If a model gives 1,000 borrowers a 2% default probability and about 20 of them default, the model is well calibrated. A model can rank well (good AUC) and still be badly calibrated (all its numbers too high or too low).
 
 **CAR (cumulative abnormal return).** The sum of daily abnormal returns over a window, for example the 20 trading days after an event. A CAR of -5% means the sector did 5 points worse than expected over that period.
@@ -28,6 +30,8 @@ Plain-language definitions of the terms used in this repository, in alphabetical
 
 **House price index (HPI).** An index that tracks average home prices over time. We use the index published for each US state by the Federal Housing Finance Agency (FHFA).
 
+**Insolvency proceedings.** In France, a court procedure opened when a company can no longer pay its debts as they fall due: safeguard (before that point), receivership (to try to save the company) or liquidation (to close it).
+
 **Logit (logistic regression).** A regression that predicts a probability between 0 and 1, here the probability of default. Each variable gets one coefficient that can be read directly, which is why banks and regulators like it.
 
 **Multiple testing.** If you run 49 tests at the 5% level, about 2 or 3 will look "significant" by pure chance. Checking how many significant results you would expect by chance avoids telling a story about noise.
@@ -40,7 +44,15 @@ Plain-language definitions of the terms used in this repository, in alphabetical
 
 **Placebo test.** Running the same analysis on dates when nothing special happened. If the real event gives a result no larger than these fake dates, the "effect" may be noise.
 
+**Poisson regression.** A regression for counts, such as the number of companies failing in a month. It models the expected count, here as a rate per company at risk multiplied by the number of companies, and each coefficient reads as a percentage change.
+
 **Recalibration.** Adjusting a model's overall level so that its average prediction matches the default rate observed on recent data, without changing how it ranks borrowers.
+
+**Satellite model.** In a bank stress test, a separate model that links default rates to macroeconomic variables (growth, rates, unemployment), so that a macro scenario can be turned into default rates for the bank's own portfolio.
+
+**Scenario (macroeconomic).** A coherent set of assumptions about how the economy could evolve, such as business climate, interest rates and energy prices over the next year. A stress test compares a baseline with adverse or severe scenarios.
+
+**SIREN.** The 9-digit identifier of every French company in the national register (SIRENE), used here to link accounts, insolvency notices and sectors.
 
 **Stress test.** Measuring what happens to a portfolio under a severe but plausible scenario. Here we use the US Federal Reserve's 2026 scenario, in which house prices fall by about 30% and unemployment reaches 10%.
 
