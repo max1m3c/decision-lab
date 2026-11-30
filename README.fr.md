@@ -12,7 +12,7 @@ Un terme technique vous échappe ? Ils sont tous expliqués dans le [glossaire](
 |---|---|---|---|
 | 02 | Crédits immobiliers américains accordés en 2024 : combien vont faire défaut, et combien en cas de récession sévère ? | 1,7 % en deux ans dans le scénario central, au moins 8,3 % si les prix immobiliers baissent de 30 % | [Note](studies/02_credit_risk/memo.fr.md) |
 | 01 | La Bourse a-t-elle réévalué des secteurs entiers à la sortie de ChatGPT ? | Non. Les prix des secteurs n'ont pas bougé plus que le hasard ; l'effet s'est joué entreprise par entreprise | [Note](studies/01_genai_repricing/memo.fr.md) |
-| 03 | Quelles entreprises françaises risquent le plus la défaillance, et jusqu'où 2027 pourrait-il se dégrader ? | Les 10 % les plus risquées concentrent la moitié des défaillances ; un scénario 2027 sévère en ajoute 27 %, surtout dans l'immobilier, l'hôtellerie-restauration, l'industrie | [Note](studies/03_french_firms/memo.fr.md) |
+| 03 | Quelles entreprises françaises risquent le plus la défaillance, et jusqu'où 2027 pourrait-il se dégrader ? | Les 10 % les plus risquées concentrent la moitié des défaillances ; un scénario 2027 sévère en ajoute 24 %, surtout dans l'immobilier, l'hôtellerie-restauration, l'industrie | [Note](studies/03_french_firms/memo.fr.md) |
 
 ## Étude 03 : le risque de défaillance des entreprises françaises
 
@@ -22,7 +22,7 @@ Un terme technique vous échappe ? Ils sont tous expliqués dans le [glossaire](
 
 ![Défaillances sur 12 mois : observé, modèle et scénarios 2027](studies/03_french_firms/results/v3_insolvencies_and_scenarios.png)
 
-**Ce que j'ai trouvé.** Le score classe bien les entreprises sur des années jamais vues (AUC de 0,84 sur 2024) : les 10 % les plus risquées concentrent la moitié des défaillances qui suivent. Les entreprises dont les derniers comptes ont plus de 18 mois font défaut environ trois fois plus souvent (2,9 % contre 0,8 %). Le modèle par secteur explique l'essentiel de la hausse depuis 2022 : estimé jusqu'en 2023, il tombe à 2 % des totaux observés en 2024 et 2025, là où un modèle sans variables macro est 25 % trop bas. Un climat des affaires plus bas de 10 points augmente les défaillances d'environ 15 %. Dans un scénario 2027 sévère (demande aussi faible qu'en 2009, taux et prix de l'énergie en hausse), les défaillances seraient 27 % au-dessus du scénario central, surtout dans l'immobilier, l'hôtellerie-restauration et l'industrie.
+**Ce que j'ai trouvé.** Le score classe bien les entreprises sur des années jamais vues (AUC de 0,84 sur 2024) : les 10 % les plus risquées concentrent la moitié des défaillances qui suivent. Les entreprises dont les derniers comptes ont plus de 18 mois font défaut environ trois fois plus souvent (2,9 % contre 0,8 %). Le modèle par secteur explique l'essentiel de la hausse depuis 2022 : estimé jusqu'en 2023, il tombe à 2 % des totaux observés en 2024 et 2025, là où un modèle sans variables macro est 25 % trop bas. Un climat des affaires plus bas de 10 points augmente les défaillances d'environ 15 %. Dans un scénario 2027 sévère (demande aussi faible qu'en 2009, taux et prix de l'énergie en hausse), les défaillances seraient 24 % au-dessus du scénario central, surtout dans l'immobilier, l'hôtellerie-restauration et l'industrie.
 
 [Note de décision](studies/03_french_firms/memo.fr.md) · [Étude complète](studies/03_french_firms/README.fr.md) · [Fiche du modèle (EN)](studies/03_french_firms/model_card.md)
 

@@ -20,6 +20,8 @@ Usage: uv run python studies/03_french_firms/src/macro_download.py
 from __future__ import annotations
 
 import io
+import ssl
+import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -44,9 +46,22 @@ ECB = {"loan_rate_nfc_fr": ("MIR", "M.FR.B.A2I.AM.R.A.2240.EUR.N")}
 
 
 def get(url: str) -> bytes:
-    req = Request(url, headers={"User-Agent": "decision-lab research (public data)", "Accept": "*/*"})
-    with urlopen(req, timeout=60) as r:
-        return r.read()
+    """Python first; if it times out or cannot check certificates (common with Python on macOS),
+    fall back to the system curl, which uses the operating system's certificates."""
+    try:
+        ctx = None
+        try:
+            import certifi
+            ctx = ssl.create_default_context(cafile=certifi.where())
+        except ImportError:
+            pass
+        req = Request(url, headers={"User-Agent": "Mozilla/5.0 (decision-lab research, public data)", "Accept": "*/*"})
+        with urlopen(req, timeout=120, context=ctx) as r:
+            return r.read()
+    except Exception:
+        out = subprocess.run(["curl", "-sSL", "--retry", "2", "--max-time", "180", "-A", "Mozilla/5.0", url],
+                             capture_output=True, check=True)
+        return out.stdout
 
 
 def fred(sid: str) -> pd.DataFrame:
