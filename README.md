@@ -44,7 +44,7 @@ Loans made just before the 2008 crisis defaulted six times more often than loans
 
 **What else I learned.** A popular machine-learning method (gradient boosting) did no better than a simple logistic regression on years it had not seen, and it underestimated defaults by half. I kept the regression.
 
-[Decision memo](studies/02_credit_risk/memo.md) · [Full study](studies/02_credit_risk/README.md) · [Model card](studies/02_credit_risk/model_card.md)
+[Decision memo](studies/02_credit_risk/memo.md) · [Full study](studies/02_credit_risk/README.md) · [Working paper, with equations](studies/02_credit_risk/paper.md) · [Model card](studies/02_credit_risk/model_card.md)
 
 ## Study 01: did markets price generative AI by industry?
 
@@ -56,7 +56,7 @@ Loans made just before the 2008 crisis defaulted six times more often than loans
 
 **What I found.** A basket of tech industries (chips, software, hardware, IT services) shows no abnormal move: every confidence interval in the chart crosses zero. Out of 49 industries, the number of "significant" moves is what chance alone would produce. A published study that measures AI exposure company by company does find a strong effect, so the market priced AI inside industries rather than across them.
 
-[Decision memo](studies/01_genai_repricing/memo.md) · [Full study](studies/01_genai_repricing/README.md)
+[Decision memo](studies/01_genai_repricing/memo.md) · [Full study](studies/01_genai_repricing/README.md) · [Working paper, with equations](studies/01_genai_repricing/paper.md)
 
 ## How I work
 

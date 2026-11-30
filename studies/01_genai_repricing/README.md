@@ -1,6 +1,6 @@
 # Study 01: did markets reprice industries when generative AI arrived?
 
-English | [Français](README.fr.md) · [One-page memo](memo.md) · [Glossary](../../GLOSSARY.md)
+English | [Français](README.fr.md) · [One-page memo](memo.md) · [Working paper](paper.md) · [Glossary](../../GLOSSARY.md)
 
 ## In short
 

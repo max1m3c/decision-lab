@@ -1,6 +1,6 @@
 # Étude 01 : les marchés ont-ils réévalué les secteurs à l'arrivée de l'IA générative ?
 
-[English](README.md) | Français · [Note d'une page](memo.fr.md) · [Glossaire](../../GLOSSAIRE.md)
+[English](README.md) | Français · [Note d'une page](memo.fr.md) · [Article de recherche](paper.fr.md) · [Glossaire](../../GLOSSAIRE.md)
 
 ## En bref
 

@@ -1,6 +1,6 @@
 # Study 02: which mortgages will default, and how many in a severe downturn?
 
-English | [Français](README.fr.md) · [One-page memo](memo.md) · [Model card](model_card.md) · [Glossary](../../GLOSSARY.md)
+English | [Français](README.fr.md) · [One-page memo](memo.md) · [Working paper](paper.md) · [Model card](model_card.md) · [Glossary](../../GLOSSARY.md)
 
 ## In short
 

@@ -44,7 +44,7 @@ Les prêts accordés juste avant la crise de 2008 ont fait défaut six fois plus
 
 **Ce que j'ai appris d'autre.** Une méthode de machine learning très utilisée (le gradient boosting) n'a pas fait mieux qu'une simple régression logistique sur les années qu'elle n'avait pas vues, et elle a sous-estimé les défauts de moitié. J'ai gardé la régression.
 
-[Note de décision](studies/02_credit_risk/memo.fr.md) · [Étude complète](studies/02_credit_risk/README.fr.md) · [Fiche du modèle (EN)](studies/02_credit_risk/model_card.md)
+[Note de décision](studies/02_credit_risk/memo.fr.md) · [Étude complète](studies/02_credit_risk/README.fr.md) · [Article de recherche, avec les équations](studies/02_credit_risk/paper.fr.md) · [Fiche du modèle (EN)](studies/02_credit_risk/model_card.md)
 
 ## Étude 01 : les marchés ont-ils pricé l'IA générative par secteur ?
 
@@ -56,7 +56,7 @@ Les prêts accordés juste avant la crise de 2008 ont fait défaut six fois plus
 
 **Ce que j'ai trouvé.** Un panier de secteurs tech (semi-conducteurs, logiciels, matériel, services informatiques) ne montre aucun mouvement anormal : tous les intervalles de confiance du graphique croisent zéro. Sur 49 secteurs, le nombre de mouvements « significatifs » correspond à ce que produirait le hasard. Une étude publiée qui mesure l'exposition à l'IA entreprise par entreprise trouve, elle, un effet fort : le marché a pricé l'IA à l'intérieur des secteurs plutôt qu'entre eux.
 
-[Note de décision](studies/01_genai_repricing/memo.fr.md) · [Étude complète](studies/01_genai_repricing/README.fr.md)
+[Note de décision](studies/01_genai_repricing/memo.fr.md) · [Étude complète](studies/01_genai_repricing/README.fr.md) · [Article de recherche, avec les équations](studies/01_genai_repricing/paper.fr.md)
 
 ## Ma méthode
 

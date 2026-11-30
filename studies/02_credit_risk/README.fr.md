@@ -1,6 +1,6 @@
 # Étude 02 : quels crédits immobiliers vont faire défaut, et combien en cas de crise ?
 
-[English](README.md) | Français · [Note d'une page](memo.fr.md) · [Fiche du modèle (EN)](model_card.md) · [Glossaire](../../GLOSSAIRE.md)
+[English](README.md) | Français · [Note d'une page](memo.fr.md) · [Article de recherche](paper.fr.md) · [Fiche du modèle (EN)](model_card.md) · [Glossaire](../../GLOSSAIRE.md)
 
 ## En bref
 
